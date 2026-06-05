@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>弁護士のためのAIカタログ｜導入前に読む比較ガイド 2026</title>
+<style>
+/* ====================================================
+   VARIABLES
+==================================================== */
+:root {
+  --navy:      #1b2b52;
+  --navy-2:    #243660;
+  --navy-3:    #2f4580;
+  --teal:      #1a9b8e;
+  --teal-d:    #147a6f;
+  --gold:      #c9974a;
+  --gold-l:    #e0b36e;
+  --ink:       #1c2433;
+  --gray:      #5b6677;
+  --gray-l:    #8794a6;
+  --line:      #e2e7ef;
+  --bg:        #f4f6fb;
+  --card:      #ffffff;
+  --safe:      #1a7a52;
+  --safe-bg:   #e8f5ee;
+  --warn:      #b8731a;
+  --warn-bg:   #fdf3e0;
+  --danger:    #b83333;
+  --danger-bg: #fdf0ef;
+  --radius:    14px;
+  --shadow:    0 2px 18px rgba(27,43,82,.09);
+}
+
+/* ====================================================
+   BASE
+==================================================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic','Meiryo',sans-serif;
+  background: var(--bg); color: var(--ink);
+  line-height: 1.78; -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+/* ====================================================
+   LAYOUT
+==================================================== */
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+
+/* ====================================================
+   HEADER
+==================================================== */
+.site-header {
+  background: linear-gradient(145deg, var(--navy) 0%, var(--navy-2) 55%, #1a3060 100%);
+  color: #fff; padding: 60px 0 52px; text-align: center;
+  position: relative; overflow: hidden;
+}
+.site-header::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,.5), transparent 80%);
+}
+.site-header .wrap { position: relative; z-index: 1; }
+.header-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+  color: var(--gold); text-transform: uppercase; margin-bottom: 16px;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.header-label::before, .header-label::after {
+  content: ''; width: 30px; height: 1px; background: var(--gold); opacity: .5;
+}
+.site-header h1 {
+  font-size: clamp(24px, 4.5vw, 42px);
+  font-weight: 900; line-height: 1.3;
+}
+.site-header h1 em { color: var(--gold-l); font-style: normal; }
+.site-header .lead {
+  margin-top: 16px; font-size: 15px; color: rgba(255,255,255,.76);
+  max-width: 540px; margin-left: auto; margin-right: auto;
+}
+.header-note {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 26px;
+  background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.18);
+  padding: 8px 18px; border-radius: 999px;
+  font-size: 12.5px; color: rgba(255,255,255,.8);
+}
+.header-note .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); }
+
+/* ====================================================
+   STICKY NAV
+==================================================== */
+.sticky-nav {
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(27,43,82,.97);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255,255,255,.09);
+}
+.sticky-nav .wrap {
+  display: flex; align-items: center; flex-wrap: wrap;
+  gap: 2px; padding: 7px 0; min-height: 52px;
+}
+.sticky-nav a {
+  color: rgba(255,255,255,.68); font-size: 12px; font-weight: 600;
+  padding: 6px 11px; border-radius: 7px;
+  transition: background .18s, color .18s; white-space: nowrap;
+}
+.sticky-nav a:hover { background: rgba(255,255,255,.12); color: #fff; }
+.sticky-nav a.glossary-link {
+  color: var(--gold-l); border: 1px solid rgba(201,151,74,.3);
+}
+.sticky-nav a.glossary-link:hover { background: rgba(201,151,74,.15); }
+.nav-sep { color: rgba(255,255,255,.2); font-size: 12px; }
+
+/* ====================================================
+   TOOL SECTION SHELL
+==================================================== */
+.tool-section { padding: 66px 0 56px; border-bottom: 1px solid var(--line); }
+.tool-section:nth-child(odd)  { background: var(--bg); }
+.tool-section:nth-child(even) { background: #fff; }
+
+/* — header — */
+.tool-header { display: flex; align-items: flex-start; gap: 20px; margin-bottom: 34px; }
+.tool-icon {
+  width: 58px; height: 58px; border-radius: 15px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; box-shadow: var(--shadow);
+}
+.tool-meta .maker {
+  font-size: 11px; font-weight: 700; letter-spacing: 1px;
+  color: var(--gray-l); text-transform: uppercase; margin-bottom: 4px;
+}
+.tool-meta h2 { font-size: 27px; font-weight: 900; color: var(--navy); line-height: 1.2; }
+.tool-tagline {
+  display: inline-block; margin-top: 10px;
+  background: var(--navy); color: #fff;
+  font-size: 13px; font-weight: 700; padding: 5px 16px; border-radius: 999px;
+}
+.tool-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tag {
+  font-size: 11px; font-weight: 600; padding: 3px 11px;
+  border-radius: 999px; background: #e8eef8; color: var(--navy-2);
+}
+.tag.teal { background: #e2f5f4; color: var(--teal-d); }
+.tag.gold { background: #fdf3e0; color: var(--warn); }
+.tag.red  { background: var(--danger-bg); color: var(--danger); }
+
+/* — section label — */
+.sec-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  color: var(--teal); text-transform: uppercase; margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.sec-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
+/* — three col — */
+.three-col {
+  display: grid; grid-template-columns: 1.1fr 1fr 1fr;
+  gap: 18px; margin-bottom: 40px;
+}
+@media (max-width: 740px) { .three-col { grid-template-columns: 1fr; } }
+
+.col-card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 22px 20px; box-shadow: var(--shadow);
+}
+.col-card h3 {
+  font-size: 12px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase;
+  padding-bottom: 11px; margin-bottom: 14px; border-bottom: 2px solid var(--line);
+  display: flex; align-items: center; gap: 7px;
+}
+.col-card h3.usecase-h { border-color: var(--teal); color: var(--teal); }
+.col-card h3.pros-h    { border-color: var(--safe); color: var(--safe); }
+.col-card h3.cons-h    { border-color: var(--danger); color: var(--danger); }
+.col-card li {
+  font-size: 13.5px; padding: 8px 0 8px 20px;
+  position: relative; border-bottom: 1px solid #f0f2f6;
+}
+.col-card li:last-child { border-bottom: none; padding-bottom: 0; }
+.col-card li::before { position: absolute; left: 0; top: 9px; }
+.col-card.usecase li::before { content: '⚖'; font-size: 11px; }
+.col-card.pros   li::before { content: '✓'; color: var(--safe); font-weight: 800; }
+.col-card.cons   li::before { content: '✗'; color: var(--danger); font-weight: 800; }
+
+/* — pricing table — */
+.pricing-table-wrap { overflow-x: auto; margin-bottom: 40px; }
+.pricing-table {
+  width: 100%; border-collapse: collapse; font-size: 13.5px;
+  background: var(--card); border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.pricing-table thead { background: var(--navy); color: #fff; }
+.pricing-table thead th {
+  padding: 13px 16px; text-align: left;
+  font-size: 11.5px; font-weight: 700; letter-spacing: .4px; white-space: nowrap;
+}
+.pricing-table tbody tr { border-bottom: 1px solid #f0f2f6; transition: background .15s; }
+.pricing-table tbody tr:hover { background: #f7f9ff; }
+.pricing-table tbody tr:last-child { border-bottom: none; }
+.pricing-table tbody td { padding: 12px 16px; vertical-align: top; }
+.pricing-table tbody td:first-child { font-weight: 700; color: var(--navy); white-space: nowrap; }
+.pricing-table tfoot td {
+  padding: 9px 16px; font-size: 11.5px; color: var(--gray-l);
+  background: #f8f9fc; border-top: 1px solid var(--line);
+}
+.plan-badge {
+  display: inline-block; font-size: 10px; font-weight: 700;
+  padding: 2px 8px; border-radius: 999px; margin-left: 4px; vertical-align: middle;
+}
+.plan-free { background: #e8eef8; color: var(--navy-2); }
+.plan-paid { background: var(--safe-bg); color: var(--safe); }
+.plan-top  { background: var(--navy); color: #fff; }
+
+/* — security comparison (question-style) — */
+.security-box {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow); margin-bottom: 28px;
+}
+.security-box-head {
+  background: var(--navy-2); color: #fff;
+  padding: 13px 20px; font-size: 13px; font-weight: 700;
+  display: flex; align-items: center; gap: 8px;
+}
+.sec-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.sec-table thead th {
+  padding: 10px 16px; background: var(--navy-3); color: rgba(255,255,255,.9);
+  font-size: 11.5px; font-weight: 700; letter-spacing: .4px; text-align: left;
+}
+.sec-table thead th:first-child { width: 46%; }
+.sec-table tbody tr { border-bottom: 1px solid #f0f2f6; }
+.sec-table tbody tr:last-child { border-bottom: none; }
+.sec-table tbody td { padding: 11px 16px; vertical-align: top; }
+.sec-table tbody td:first-child {
+  font-weight: 600; color: var(--ink);
+  background: #f8f9fc; border-right: 1px solid var(--line);
+}
+.sec-ok  { color: var(--safe); font-weight: 600; }
+.sec-ng  { color: var(--danger); }
+.sec-mid { color: var(--warn); }
+
+/* — confidentiality box — */
+.conf-box {
+  border-radius: var(--radius); padding: 22px 24px;
+  display: flex; align-items: flex-start; gap: 16px; margin-bottom: 12px;
+}
+.conf-box.safe   { background: var(--safe-bg);   border-left: 5px solid var(--safe); }
+.conf-box.warn   { background: var(--warn-bg);   border-left: 5px solid var(--warn); }
+.conf-box.danger { background: var(--danger-bg); border-left: 5px solid var(--danger); }
+.conf-icon { font-size: 26px; flex-shrink: 0; line-height: 1; margin-top: 2px; }
+.conf-body h4 { font-size: 14px; font-weight: 800; margin-bottom: 6px; }
+.conf-box.safe   .conf-body h4 { color: var(--safe); }
+.conf-box.warn   .conf-body h4 { color: var(--warn); }
+.conf-box.danger .conf-body h4 { color: var(--danger); }
+.conf-body p { font-size: 13.5px; color: var(--gray); line-height: 1.75; }
+.conf-body strong { color: var(--ink); font-weight: 700; }
+
+/* — term footnote reference — */
+.tref {
+  font-size: 10.5px; color: var(--teal); background: #e2f5f4;
+  border-radius: 4px; padding: 1px 6px; margin-left: 4px;
+  white-space: nowrap; cursor: help; vertical-align: middle;
+  border: 1px solid rgba(26,155,142,.25);
+}
+
+/* ====================================================
+   MANUS WARNING BANNER
+==================================================== */
+.danger-banner {
+  background: var(--danger); color: #fff;
+  border-radius: var(--radius); padding: 20px 24px; margin-bottom: 32px;
+  display: flex; align-items: flex-start; gap: 16px;
+}
+.danger-banner .db-icon { font-size: 28px; flex-shrink: 0; }
+.danger-banner h3 { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+.danger-banner p  { font-size: 13.5px; color: rgba(255,255,255,.88); line-height: 1.7; }
+
+/* ====================================================
+   LOCAL AI SECTION
+==================================================== */
+.local-ai-section {
+  padding: 66px 0 60px;
+  background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%);
+  color: #fff; border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.local-ai-section .sec-label { color: var(--gold-l); }
+.local-ai-section .sec-label::after { background: rgba(255,255,255,.15); }
+
+.local-what {
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
+  border-radius: var(--radius); padding: 24px 28px; margin-bottom: 36px;
+  font-size: 14px; color: rgba(255,255,255,.85); line-height: 1.8;
+}
+.local-what strong { color: var(--gold-l); }
+
+.local-tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 36px; }
+@media (max-width: 620px) { .local-tool-grid { grid-template-columns: 1fr; } }
+
+.local-card {
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14);
+  border-radius: var(--radius); padding: 24px;
+}
+.local-card h3 { font-size: 18px; font-weight: 800; color: var(--gold-l); margin-bottom: 6px; }
+.local-card .lc-sub { font-size: 12px; color: rgba(255,255,255,.5); margin-bottom: 14px; }
+.local-card p { font-size: 13.5px; color: rgba(255,255,255,.78); line-height: 1.7; }
+.local-card .lc-spec {
+  margin-top: 12px; padding: 10px 14px; border-radius: 8px;
+  background: rgba(0,0,0,.2); font-size: 12.5px; color: rgba(255,255,255,.65);
+}
+.local-card .lc-spec strong { color: var(--gold-l); }
+
+.local-pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 36px; }
+@media (max-width: 600px) { .local-pros-cons { grid-template-columns: 1fr; } }
+
+.local-pros, .local-cons {
+  background: rgba(255,255,255,.07); border-radius: var(--radius); padding: 22px 20px;
+}
+.local-pros h4 { font-size: 13px; font-weight: 700; color: #7de8b8; margin-bottom: 14px; letter-spacing: .5px; }
+.local-cons h4 { font-size: 13px; font-weight: 700; color: #f08080; margin-bottom: 14px; letter-spacing: .5px; }
+.local-pros li, .local-cons li {
+  font-size: 13.5px; color: rgba(255,255,255,.78);
+  padding: 7px 0 7px 20px; position: relative;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.local-pros li:last-child, .local-cons li:last-child { border-bottom: none; }
+.local-pros li::before { content: '✓'; color: #7de8b8; position: absolute; left: 0; font-weight: 700; }
+.local-cons li::before { content: '✗'; color: #f08080; position: absolute; left: 0; font-weight: 700; }
+
+.feasibility-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+}
+@media (max-width: 700px) { .feasibility-grid { grid-template-columns: 1fr; } }
+.feasibility-card {
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14);
+  border-radius: var(--radius); padding: 20px;
+}
+.feasibility-card .fc-badge {
+  font-size: 11px; font-weight: 700; padding: 3px 10px;
+  border-radius: 999px; margin-bottom: 10px; display: inline-block;
+  letter-spacing: .5px;
+}
+.fc-green { background: rgba(125,232,184,.2); color: #7de8b8; }
+.fc-yellow{ background: rgba(224,179,110,.2); color: var(--gold-l); }
+.fc-gray  { background: rgba(255,255,255,.1); color: rgba(255,255,255,.5); }
+.feasibility-card h4 { font-size: 14px; font-weight: 800; color: #fff; margin-bottom: 8px; }
+.feasibility-card p  { font-size: 13px; color: rgba(255,255,255,.7); line-height: 1.7; }
+
+/* ====================================================
+   GLOSSARY SECTION
+==================================================== */
+.glossary-section {
+  padding: 66px 0 60px;
+  background: #fff; border-bottom: 1px solid var(--line);
+}
+.glossary-section h2 {
+  font-size: clamp(20px, 3vw, 28px); font-weight: 900; color: var(--navy); margin-bottom: 8px;
+}
+.glossary-section .lead {
+  font-size: 14px; color: var(--gray); margin-bottom: 40px; max-width: 600px;
+}
+
+.glossary-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+.glossary-card {
+  border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; box-shadow: var(--shadow);
+  transition: transform .2s, box-shadow .2s;
+}
+.glossary-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(27,43,82,.12); }
+.gc-head {
+  background: var(--navy); color: #fff;
+  padding: 14px 18px 12px;
+  display: flex; align-items: flex-start; gap: 12px;
+}
+.gc-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+.gc-term { font-size: 16px; font-weight: 800; line-height: 1.3; }
+.gc-en   { font-size: 10.5px; color: rgba(255,255,255,.5); letter-spacing: .5px; margin-top: 2px; }
+.gc-body { background: var(--card); padding: 16px 18px; }
+.gc-summary {
+  display: inline-block; font-size: 11.5px; font-weight: 700;
+  background: var(--teal); color: #fff;
+  padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+}
+.gc-body p { font-size: 13.5px; color: var(--gray); line-height: 1.75; }
+.gc-body p + p { margin-top: 8px; }
+.gc-body strong { color: var(--ink); font-weight: 700; }
+.gc-impact {
+  margin-top: 12px; padding: 10px 14px;
+  background: var(--warn-bg); border-radius: 8px;
+  font-size: 12.5px; color: var(--warn);
+  border-left: 3px solid var(--warn);
+}
+.gc-impact strong { color: var(--warn); }
+
+/* ====================================================
+   NOTEBOOKLM INFO BOX
+==================================================== */
+.info-box {
+  background: #fdf8ee; border: 1px solid #e8d8aa; border-radius: 10px;
+  padding: 14px 18px; margin-bottom: 28px;
+  font-size: 13.5px; color: var(--warn);
+}
+.info-box strong { color: var(--ink); }
+
+/* ====================================================
+   COMING SOON / FOOTER
+==================================================== */
+footer {
+  background: var(--navy); color: rgba(255,255,255,.6);
+  text-align: center; padding: 36px 20px;
+  font-size: 12.5px; line-height: 2;
+}
+footer strong { color: var(--gold); }
+footer .version { font-size: 11px; color: rgba(255,255,255,.3); margin-top: 6px; }
+
+/* ====================================================
+   RESPONSIVE
+==================================================== */
+@media (max-width: 600px) {
+  .tool-header { flex-direction: column; }
+  .tool-icon { width: 50px; height: 50px; font-size: 24px; }
+  .tool-meta h2 { font-size: 22px; }
+  .sticky-nav .wrap { padding: 4px 0; }
+}
+@media print {
+  .sticky-nav { display: none; }
+  .tool-section { break-inside: avoid; }
+}
+
+/* ====================================================
+   RECOMMENDATION SECTION (TOP)
+==================================================== */
+.rec-section {
+  background: #fff;
+  border-bottom: 4px solid var(--gold);
+  padding: 56px 0 52px;
+}
+.rec-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--gold); color: var(--navy);
+  font-size: 11px; font-weight: 800; letter-spacing: 2px;
+  padding: 5px 16px; border-radius: 999px;
+  text-transform: uppercase; margin-bottom: 18px;
+}
+.rec-section > .wrap > h2 {
+  font-size: clamp(22px, 3.8vw, 36px); font-weight: 900; color: var(--navy);
+  line-height: 1.3; margin-bottom: 10px;
+}
+.rec-section > .wrap > h2 em { color: var(--teal); font-style: normal; }
+.rec-section .rec-lead {
+  font-size: 15px; color: var(--gray); margin-bottom: 40px; max-width: 620px;
+}
+
+.rec-cards {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 22px; margin-bottom: 28px;
+}
+@media (max-width: 860px) { .rec-cards { grid-template-columns: 1fr; } }
+@media (min-width: 560px) and (max-width: 860px) { .rec-cards { grid-template-columns: 1fr 1fr; } }
+
+.rec-card {
+  border-radius: var(--radius); overflow: hidden;
+  box-shadow: 0 4px 22px rgba(27,43,82,.11);
+  border: 1px solid var(--line);
+  transition: transform .2s, box-shadow .2s;
+  display: flex; flex-direction: column;
+}
+.rec-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(27,43,82,.16); }
+
+.rec-card-top {
+  padding: 22px 24px 18px;
+  background: linear-gradient(140deg, var(--navy) 0%, var(--navy-3) 100%);
+  color: #fff;
+}
+.rec-rank {
+  font-size: 11px; font-weight: 700; letter-spacing: .5px;
+  color: var(--gold-l); margin-bottom: 8px;
+}
+.rec-tool-name { font-size: 26px; font-weight: 900; margin-bottom: 4px; }
+.rec-plan-name { font-size: 12px; color: rgba(255,255,255,.65); }
+.rec-price {
+  margin-top: 12px; font-size: 22px; font-weight: 900; color: var(--gold-l);
+  line-height: 1.2;
+}
+.rec-price small { font-size: 12px; font-weight: 400; color: rgba(255,255,255,.55); }
+
+.rec-card-body { background: var(--card); padding: 20px 22px; flex: 1; }
+.rec-reason-label {
+  font-size: 11px; font-weight: 700; color: var(--teal); letter-spacing: 1px;
+  text-transform: uppercase; margin-bottom: 12px;
+}
+.rec-card-body ul { margin-bottom: 18px; }
+.rec-card-body li {
+  font-size: 13.5px; color: var(--ink);
+  padding: 7px 0 7px 20px; position: relative;
+  border-bottom: 1px solid #f0f2f6;
+}
+.rec-card-body li:last-child { border-bottom: none; }
+.rec-card-body li::before {
+  content: '✓'; position: absolute; left: 0; top: 8px;
+  color: var(--safe); font-weight: 800;
+}
+.rec-detail-link {
+  display: block; text-align: center;
+  background: var(--bg); color: var(--navy-2);
+  font-size: 12.5px; font-weight: 700;
+  padding: 9px 0; border-radius: 8px;
+  border: 1px solid var(--line);
+  transition: background .18s, color .18s;
+}
+.rec-detail-link:hover { background: #e8eef8; color: var(--navy); }
+
+.rec-total {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  background: var(--navy); color: #fff;
+  border-radius: var(--radius); padding: 22px 30px; margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.rt-item { flex: 1; min-width: 160px; }
+.rt-label { font-size: 12px; color: rgba(255,255,255,.55); margin-bottom: 4px; }
+.rt-price { font-size: 24px; font-weight: 900; color: var(--gold-l); }
+.rt-sep { font-size: 28px; color: rgba(255,255,255,.2); align-self: center; }
+.rt-note {
+  font-size: 13.5px; color: rgba(255,255,255,.75); line-height: 1.7;
+  border-left: 1px solid rgba(255,255,255,.15); padding-left: 24px;
+  flex: 1.5; min-width: 200px;
+}
+.rt-note strong { color: #fff; }
+@media (max-width: 640px) {
+  .rec-total { flex-direction: column; }
+  .rt-note { border-left: none; padding-left: 0; border-top: 1px solid rgba(255,255,255,.15); padding-top: 16px; }
+  .rt-sep { display: none; }
+}
+
+.why-not-free {
+  background: var(--danger-bg); border-left: 5px solid var(--danger);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 20px 24px;
+  display: flex; align-items: flex-start; gap: 14px;
+}
+.wnf-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+.why-not-free h4 { font-size: 14px; font-weight: 800; color: var(--danger); margin-bottom: 7px; }
+.why-not-free p { font-size: 13.5px; color: var(--gray); line-height: 1.78; }
+.why-not-free strong { color: var(--ink); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER
+============================================================ -->
+<header class="site-header">
+  <div class="wrap">
+    <div class="header-label">Legal AI Catalog 2026</div>
+    <h1>弁護士のための<em>AIカタログ</em></h1>
+    <p class="lead">
+      守秘義務を守りながら AI を使いたい弁護士のために。<br>
+      各ツールの特徴・料金・データの扱いを、専門用語なしでわかりやすくまとめました。
+    </p>
+    <div class="header-note">
+      <span class="dot"></span>
+      全7ツール＋オフライン型AI＋用語説明ページを掲載
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================
+     STICKY NAV
+============================================================ -->
+<nav class="sticky-nav">
+  <div class="wrap">
+    <a href="#claude">🔵 Claude</a>
+    <a href="#chatgpt">🟢 ChatGPT</a>
+    <a href="#gemini">🔴 Gemini</a>
+    <a href="#notebooklm">📓 NotebookLM</a>
+    <a href="#genspark">⚡ Genspark</a>
+    <a href="#perplexity">🔍 Perplexity</a>
+    <a href="#manus">🤖 Manus</a>
+    <span class="nav-sep">｜</span>
+    <a href="#local-ai">💻 オフライン型AI</a>
+    <a href="#glossary" class="glossary-link">📖 用語説明</a>
+  </div>
+</nav>
+
+
+<!-- ============================================================
+     RECOMMENDATION (TOP)
+============================================================ -->
+<section class="rec-section" id="recommendation">
+  <div class="wrap">
+    <div class="rec-eyebrow">⭐ まず読んでほしい</div>
+    <h2>結局、弁護士さんに<br><em>いちばんおすすめのAIとプランはこれです</em></h2>
+    <p class="rec-lead">7つのツールを守秘義務・使いやすさ・コストの観点から比較した結果、弁護士業務に安心して使える組み合わせを厳選しました。迷ったらまずこの3つから始めてください。</p>
+
+    <div class="rec-cards">
+
+      <!-- ① Claude Team -->
+      <div class="rec-card">
+        <div class="rec-card-top">
+          <div class="rec-rank">🔵 契約書レビュー・文書作成なら</div>
+          <div class="rec-tool-name">Claude</div>
+          <div class="rec-plan-name">Teamプラン（事務所全体で契約）</div>
+          <div class="rec-price">約4,900円<small>/人/月</small></div>
+        </div>
+        <div class="rec-card-body">
+          <div class="rec-reason-label">おすすめの理由</div>
+          <ul>
+            <li>20万字以上の契約書を丸ごと読み込んで問題箇所を指摘できる</li>
+            <li>Teamプランは「入力内容をAIの学習に使わない」と会社が保証しており、守秘義務に対応できる</li>
+            <li>日本語の法律文書への対応精度がAI全体の中で最も高い</li>
+            <li>訴状・準備書面・意見書のたたき台作成にも使える</li>
+          </ul>
+          <a href="#claude" class="rec-detail-link">Claudeの詳細・料金を見る →</a>
+        </div>
+      </div>
+
+      <!-- ② Perplexity Pro -->
+      <div class="rec-card">
+        <div class="rec-card-top">
+          <div class="rec-rank">🔍 法改正・判例のリアルタイム調査なら</div>
+          <div class="rec-tool-name">Perplexity</div>
+          <div class="rec-plan-name">Proプラン（個人でも使いやすい）</div>
+          <div class="rec-price">約3,000円<small>/月</small></div>
+        </div>
+        <div class="rec-card-body">
+          <div class="rec-reason-label">おすすめの理由</div>
+          <ul>
+            <li>今日施行された法改正・新しい判例もリアルタイムで調べられる</li>
+            <li>全ての回答に情報源のURLが表示されるため、内容を自分で確認できる</li>
+            <li>検索エンジンに近い操作感で、誰でも今日から使い始められる</li>
+            <li>依頼人情報を入力せず「公開情報を調べる」だけなので守秘義務リスクが低い</li>
+          </ul>
+          <a href="#perplexity" class="rec-detail-link">Perplexityの詳細・料金を見る →</a>
+        </div>
+      </div>
+
+      <!-- ③ NotebookLM -->
+      <div class="rec-card">
+        <div class="rec-card-top">
+          <div class="rec-rank">📓 大量の書類・証拠資料を整理するなら</div>
+          <div class="rec-tool-name">NotebookLM</div>
+          <div class="rec-plan-name">Google Workspace Business 経由で利用</div>
+          <div class="rec-price">約1,900円〜<small>/人/月（Workspace費用）</small></div>
+        </div>
+        <div class="rec-card-body">
+          <div class="rec-reason-label">おすすめの理由</div>
+          <ul>
+            <li>PDFを最大50冊まとめて読み込み、横断的に検索・質問できる</li>
+            <li>「この合意書にXXについての記述はある？」と聞くと該当箇所をすぐ特定できる</li>
+            <li>PDFをアップロードするだけで使えて、導入の手間が最も少ない</li>
+            <li>Workspace Business契約であればデータ保護の設定が可能</li>
+          </ul>
+          <a href="#notebooklm" class="rec-detail-link">NotebookLMの詳細・料金を見る →</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Total Cost -->
+    <div class="rec-total">
+      <div class="rt-item">
+        <div class="rt-label">【最小構成】Claude Team + Perplexity Pro</div>
+        <div class="rt-price">月 約7,900円〜<small style="font-size:13px; color:rgba(255,255,255,.5);">/人</small></div>
+      </div>
+      <div class="rt-sep">＋</div>
+      <div class="rt-item">
+        <div class="rt-label">【フル構成】上記 + Google Workspace Business</div>
+        <div class="rt-price">月 約9,800円〜<small style="font-size:13px; color:rgba(255,255,255,.5);">/人</small></div>
+      </div>
+      <div class="rt-note">
+        弁護士業務でAIを安全に使い始めるための<strong>最低限の費用目安</strong>です。人数が増えると1人あたりの費用が下がる場合があります。まず Claude Team + Perplexity Pro の2本柱から始めることをおすすめします。
+      </div>
+    </div>
+
+    <!-- Why not free -->
+    <div class="why-not-free">
+      <div class="wnf-icon">❓</div>
+      <div>
+        <h4>「なぜ無料プランではダメなのか？」</h4>
+        <p>無料プランでは、あなたが入力した内容がAIの学習に使われる場合があります。依頼人の氏名・事件内容・個人情報が含まれると、<strong>守秘義務（弁護士法第23条）に抵触するリスク</strong>があります。有料の Team・Business プラン以上では「学習に使わない」と契約で保証されるため、弁護士業務での安全な使用が実現します。月額費用は<strong>「情報を安全に扱うための必要経費」</strong>とお考えください。</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     TOOL 1: CLAUDE
+============================================================ -->
+<section class="tool-section" id="claude">
+  <div class="wrap">
+    <div class="tool-header">
+      <div class="tool-icon" style="background:#eef1fb;">🔵</div>
+      <div class="tool-meta">
+        <div class="maker">Anthropic（アメリカ）</div>
+        <h2>Claude</h2>
+        <div class="tool-tagline">長い文書を丸ごと読んで整理するAI</div>
+        <div class="tool-tags">
+          <span class="tag">長文処理</span>
+          <span class="tag">契約書レビュー</span>
+          <span class="tag teal">日本語精度◎</span>
+          <span class="tag">文書作成</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-label">活用例・メリット・デメリット</div>
+    <div class="three-col">
+      <div class="col-card usecase">
+        <h3 class="usecase-h">⚖ こんな業務に使える</h3>
+        <ul>
+          <li>契約書の問題箇所を指摘・改善提案</li>
+          <li>訴状・準備書面のたたき台を作成</li>
+          <li>長大な証拠資料をまとめて要約</li>
+          <li>法律意見書の構成とドラフト作成</li>
+          <li>複数の契約書を比較して差異を抽出</li>
+        </ul>
+      </div>
+      <div class="col-card pros">
+        <h3 class="pros-h">◎ メリット</h3>
+        <ul>
+          <li>20万字以上の超長文を一括処理できる</li>
+          <li>日本語の法律文書への対応精度が高い</li>
+          <li>安全性・倫理性を最重視して設計されている</li>
+        </ul>
+      </div>
+      <div class="col-card cons">
+        <h3 class="cons-h">✗ デメリット・注意点</h3>
+        <ul>
+          <li>インターネットでの法令・判例検索はできない</li>
+          <li>最新の法改正・新判例は別途確認が必要</li>
+          <li>無料・個人プランはデータの扱いに注意が必要</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec-label">料金プラン</div>
+    <div class="pricing-table-wrap">
+      <table class="pricing-table">
+        <thead>
+          <tr>
+            <th>プラン</th><th>月額費用（目安）</th><th>主な特徴</th>
+            <th>こんな方向け</th><th>機密情報の入力</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>無料 <span class="plan-badge plan-free">Free</span></td>
+            <td>0円</td>
+            <td>1日の利用回数に上限あり</td>
+            <td>試しに使ってみたい方</td>
+            <td>❌ 入力しないでください</td>
+          </tr>
+          <tr>
+            <td>Pro <span class="plan-badge plan-paid">個人</span></td>
+            <td>約3,200円/月</td>
+            <td>利用上限が大幅に拡大。ファイルアップロード可</td>
+            <td>個人で本格利用したい弁護士</td>
+            <td>⚠️ 設定の確認が必要</td>
+          </tr>
+          <tr>
+            <td>Team <span class="plan-badge plan-paid">複数人</span></td>
+            <td>約4,900円/人/月</td>
+            <td>入力内容が学習に使われない保証あり。管理機能あり</td>
+            <td>事務所全体で導入したい場合</td>
+            <td>✅ 安全に入力できます</td>
+          </tr>
+          <tr>
+            <td>Enterprise <span class="plan-badge plan-top">法人</span></td>
+            <td>要相談</td>
+            <td>最高水準の情報保護。法的な利用契約を結べる。専任サポート</td>
+            <td>大規模事務所・高い機密要件がある場合</td>
+            <td>✅ 最高レベルで保護されます</td>
+          </tr>
+        </tbody>
+        <tfoot><tr><td colspan="5">※ 料金は2026年6月時点の目安です。為替変動により変わる場合があります。</td></tr></tfoot>
+      </table>
+    </div>
+
+    <div class="sec-label">プランごとのデータの扱いの違い</div>
+    <div class="security-box" style="margin-bottom:28px;">
+      <div class="security-box-head">🔐 無料プランと有料プランで何が違う？</div>
+      <table class="sec-table">
+        <thead>
+          <tr>
+            <th>確認ポイント（わかりやすく）</th>
+            <th>無料 / Pro プラン</th>
+            <th>Team / Enterprise プラン</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>あなたの入力内容がAIの学習に使われる？<span class="tref"><a href="#g-learning">→ 用語集</a></span></td>
+            <td class="sec-ng">使われる場合がある</td>
+            <td class="sec-ok">✓ 使われない（契約で保証）</td>
+          </tr>
+          <tr>
+            <td>Anthropicの社員が会話内容を見ることがある？</td>
+            <td class="sec-mid">品質確認目的で見る場合あり</td>
+            <td class="sec-ok">✓ 見ない（Enterprise）</td>
+          </tr>
+          <tr>
+            <td>外部の専門機関が安全性を審査・認定している？<span class="tref"><a href="#g-soc2">→ 用語集</a></span></td>
+            <td>なし</td>
+            <td class="sec-ok">✓ 認定あり</td>
+          </tr>
+          <tr>
+            <td>情報の扱いについて法的な契約を書面で結べる？<span class="tref"><a href="#g-dpa">→ 用語集</a></span></td>
+            <td class="sec-ng">結べない</td>
+            <td class="sec-ok">✓ Enterprise で締結可能</td>
+          </tr>
+          <tr>
+            <td>スタッフの使用履歴・記録が管理者に残る？<span class="tref"><a href="#g-log">→ 用語集</a></span></td>
+            <td class="sec-ng">残らない</td>
+            <td class="sec-ok">✓ Team 以上で記録が残る</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sec-label">守秘義務（弁護士法第23条）の観点からの評価</div>
+    <div class="conf-box safe">
+      <div class="conf-icon">✅</div>
+      <div class="conf-body">
+        <h4>Team・Enterprise プランなら安全に使用できます</h4>
+        <p><strong>Teamプラン以上</strong>では、入力した内容がAIの学習に使われないことをAnthropicが保証しています。外部の専門機関による安全審査も通過しており、企業向けの情報保護要件を満たします。<br>
+        <strong>安全に使うための3つの条件：</strong>① Teamプラン以上を契約する　② 事務所でAIに入力してはいけない情報のルールを定める　③ スタッフへの使い方研修を実施する</p>
+      </div>
+    </div>
+    <div class="conf-box warn" style="margin-top:12px;">
+      <div class="conf-icon">⚠️</div>
+      <div class="conf-body">
+        <h4>無料・Pro プランをお使いの場合</h4>
+        <p>依頼人の氏名・事件内容・個人情報など<strong>機密性の高い情報は入力しないでください</strong>。一般的な法律知識の確認や文書フォーマットの参考、公開情報の調査であれば活用できます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     TOOL 2: CHATGPT
+============================================================ -->
+<section class="tool-section" id="chatgpt">
+  <div class="wrap">
+    <div class="tool-header">
+      <div class="tool-icon" style="background:#eefbf3;">🟢</div>
+      <div class="tool-meta">
+        <div class="maker">OpenAI（アメリカ）</div>
+        <h2>ChatGPT</h2>
+        <div class="tool-tagline">検索・翻訳・文書作成を何でもこなすAI</div>
+        <div class="tool-tags">
+          <span class="tag">ネット検索対応</span>
+          <span class="tag">多言語翻訳</span>
+          <span class="tag teal">汎用性◎</span>
+          <span class="tag">画像生成</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-label">活用例・メリット・デメリット</div>
+    <div class="three-col">
+      <div class="col-card usecase">
+        <h3 class="usecase-h">⚖ こんな業務に使える</h3>
+        <ul>
+          <li>最新法改正をネットで調べながら回答案を作成</li>
+          <li>英語・中国語などの外国語契約書の翻訳・解説</li>
+          <li>依頼人向けのわかりやすい説明資料の作成</li>
+          <li>社内マニュアル・業務フロー・FAQ作成</li>
+          <li>会議メモ・電話メモの整理と議事録作成</li>
+        </ul>
+      </div>
+      <div class="col-card pros">
+        <h3 class="pros-h">◎ メリット</h3>
+        <ul>
+          <li>ネット検索で最新の法令・判例を取得できる</li>
+          <li>翻訳・画像生成など多様な業務に対応できる</li>
+          <li>Teamプラン以上なら高水準のデータ保護が得られる</li>
+        </ul>
+      </div>
+      <div class="col-card cons">
+        <h3 class="cons-h">✗ デメリット・注意点</h3>
+        <ul>
+          <li>機能が多すぎて慣れるまでに時間がかかる</li>
+          <li>無料・Plusはデータ学習が初期設定でオンになっている</li>
+          <li>最上位プランは費用が高く、中小事務所には負担になりやすい</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec-label">料金プラン</div>
+    <div class="pricing-table-wrap">
+      <table class="pricing-table">
+        <thead>
+          <tr><th>プラン</th><th>月額費用（目安）</th><th>主な特徴</th><th>こんな方向け</th><th>機密情報の入力</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>無料 <span class="plan-badge plan-free">Free</span></td>
+            <td>0円</td>
+            <td>機能・回数に制限あり。ネット検索・画像生成も一部利用可</td>
+            <td>試しに使ってみたい方</td>
+            <td>❌ 入力しないでください</td>
+          </tr>
+          <tr>
+            <td>Plus <span class="plan-badge plan-paid">個人</span></td>
+            <td>約3,000円/月</td>
+            <td>利用制限が大幅に拡大。設定でデータ学習をオフにできる</td>
+            <td>個人で本格利用したい方</td>
+            <td>⚠️ 設定でオフにすれば利用可</td>
+          </tr>
+          <tr>
+            <td>Team <span class="plan-badge plan-paid">複数人</span></td>
+            <td>約4,500円/人/月</td>
+            <td>入力内容の学習利用なし保証。管理者ダッシュボード・チーム共有</td>
+            <td>事務所全体で導入したい場合</td>
+            <td>✅ 安全に入力できます</td>
+          </tr>
+          <tr>
+            <td>Enterprise <span class="plan-badge plan-top">法人</span></td>
+            <td>要相談</td>
+            <td>医療機関と同水準の情報保護。法的な利用契約を結べる。操作記録が残る</td>
+            <td>大規模・高機密要件の事務所</td>
+            <td>✅ 最高レベルで保護されます</td>
+          </tr>
+        </tbody>
+        <tfoot><tr><td colspan="5">※ 料金は2026年6月時点の目安です。</td></tr></tfoot>
+      </table>
+    </div>
+
+    <div class="sec-label">プランごとのデータの扱いの違い</div>
+    <div class="security-box" style="margin-bottom:28px;">
+      <div class="security-box-head">🔐 無料プランと有料プランで何が違う？</div>
+      <table class="sec-table">
+        <thead>
+          <tr><th>確認ポイント（わかりやすく）</th><th>無料 / Plus プラン</th><th>Team / Enterprise プラン</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>あなたの入力内容がAIの学習に使われる？<span class="tref"><a href="#g-learning">→ 用語集</a></span></td>
+            <td class="sec-ng">初期設定でオン（設定でオフにできる）</td>
+            <td class="sec-ok">✓ 使われない（保証あり）</td>
+          </tr>
+          <tr>
+            <td>OpenAIの社員が会話内容を見ることがある？</td>
+            <td class="sec-mid">品質確認目的で見る場合あり</td>
+            <td class="sec-ok">✓ 見ない（Enterprise）</td>
+          </tr>
+          <tr>
+            <td>外部の専門機関が安全性を審査・認定している？<span class="tref"><a href="#g-soc2">→ 用語集</a></span></td>
+            <td>なし</td>
+            <td class="sec-ok">✓ 複数の国際機関が認定</td>
+          </tr>
+          <tr>
+            <td>情報の扱いについて法的な契約を書面で結べる？<span class="tref"><a href="#g-dpa">→ 用語集</a></span></td>
+            <td class="sec-ng">結べない</td>
+            <td class="sec-ok">✓ Enterprise で締結可能</td>
+          </tr>
+          <tr>
+            <td>スタッフの使用履歴・記録が管理者に残る？<span class="tref"><a href="#g-log">→ 用語集</a></span></td>
+            <td class="sec-ng">残らない</td>
+            <td class="sec-ok">✓ Enterprise で詳細記録が残る</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sec-label">守秘義務（弁護士法第23条）の観点からの評価</div>
+    <div class="conf-box safe">
+      <div class="conf-icon">✅</div>
+      <div class="conf-body">
+        <h4>Team・Enterprise プランなら安全に使用できます</h4>
+        <p><strong>Teamプラン以上</strong>では入力データの学習利用なしをOpenAIが保証しています。Enterpriseでは医療機関が使う情報保護基準にも対応しており、金融・医療並みの管理水準が得られます。<br>
+        <strong>安全に使うための条件：</strong>① Teamプラン以上を契約する　② 管理者画面で組織全体の設定を確認する　③ スタッフへの入力ルール周知を行う</p>
+      </div>
+    </div>
+    <div class="conf-box warn" style="margin-top:12px;">
+      <div class="conf-icon">⚠️</div>
+      <div class="conf-body">
+        <h4>Plus プランをお使いの場合は設定確認が必須です</h4>
+        <p>Plusでも設定画面から「データをトレーニングに使用しない」をオンにできます。ただし<strong>初期状態ではオフ（＝学習に使われる）</strong>になっているため、必ず設定を変更してください。確認後もTeamプランへの移行を推奨します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     TOOL 3: GEMINI
+============================================================ -->
+<section class="tool-section" id="gemini">
+  <div class="wrap">
+    <div class="tool-header">
+      <div class="tool-icon" style="background:#fff5f0;">🔴</div>
+      <div class="tool-meta">
+        <div class="maker">Google（アメリカ）</div>
+        <h2>Gemini</h2>
+        <div class="tool-tagline">Googleと連携してメールも書類もまとめるAI</div>
+        <div class="tool-tags">
+          <span class="tag">Google連携</span>
+          <span class="tag teal">導入コスト低</span>
+          <span class="tag">文書整理</span>
+          <span class="tag gold">NotebookLM 連携</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>📓 NotebookLM について：</strong>
+      Googleが提供する無料のPDF分析ツールで、Gemini と同じ Google アカウントで使えます。詳細は次の「NotebookLM」カタログページをご覧ください。
+    </div>
+
+    <div class="sec-label">活用例・メリット・デメリット</div>
+    <div class="three-col">
+      <div class="col-card usecase">
+        <h3 class="usecase-h">⚖ こんな業務に使える</h3>
+        <ul>
+          <li>GmailやGoogleドライブの文書をAIで要約・分析</li>
+          <li>大量の証拠書類を整理・カテゴリ分け</li>
+          <li>録音した会議から議事録・アクションリストを自動作成</li>
+          <li>Googleドキュメントで文書をAI補助作成</li>
+          <li>スケジュール・期日の管理補助</li>
+        </ul>
+      </div>
+      <div class="col-card pros">
+        <h3 class="pros-h">◎ メリット</h3>
+        <ul>
+          <li>GmailやGoogleドライブとシームレスに連携できる</li>
+          <li>Googleアカウントがあれば追加コストなしで使い始められる</li>
+          <li>普段からGoogle Workspaceを使っている事務所は導入しやすい</li>
+        </ul>
+      </div>
+      <div class="col-card cons">
+        <h3 class="cons-h">✗ デメリット・注意点</h3>
+        <ul>
+          <li>無料版はGoogle社員が会話内容を確認する場合がある</li>
+          <li>複雑な法的推論・条項解析はClaudeより精度が落ちる</li>
+          <li>プランごとのデータ保護設定が複雑で、誤った設定になりやすい</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec-label">料金プラン</div>
+    <div class="pricing-table-wrap">
+      <table class="pricing-table">
+        <thead>
+          <tr><th>プラン</th><th>月額費用（目安）</th><th>主な特徴</th><th>こんな方向け</th><th>機密情報の入力</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Gemini 無料 <span class="plan-badge plan-free">Free</span></td>
+            <td>0円</td>
+            <td>Googleアカウントがあれば利用可。機能・回数に制限あり</td>
+            <td>試しに使ってみたい方</td>
+            <td>❌ 入力しないでください</td>
+          </tr>
+          <tr>
+            <td>Gemini Advanced <span class="plan-badge plan-paid">個人</span></td>
+            <td>約2,900円/月（Google One に含む）</td>
+            <td>高性能モデルへのアクセス。Google One の各種特典も含む</td>
+            <td>個人で本格利用したい方</td>
+            <td>⚠️ 設定の確認が必要</td>
+          </tr>
+          <tr>
+            <td>Workspace Business <span class="plan-badge plan-paid">複数人</span></td>
+            <td>約1,900〜3,600円/人/月</td>
+            <td>Gemini が含まれる。管理者が設定でデータ保護を制御できる</td>
+            <td>Google Workspaceを使っている事務所</td>
+            <td>⚠️ 管理者の設定確認が必要</td>
+          </tr>
+          <tr>
+            <td>Workspace Enterprise <span class="plan-badge plan-top">法人</span></td>
+            <td>要相談</td>
+            <td>学習利用なし保証。法的な利用契約を結べる。高度な情報保護対応</td>
+            <td>大規模・高機密要件の事務所</td>
+            <td>✅ 最高レベルで保護されます</td>
+          </tr>
+        </tbody>
+        <tfoot><tr><td colspan="5">※ Workspace は年間契約でさらに割引になる場合があります。</td></tr></tfoot>
+      </table>
+    </div>
+
+    <div class="sec-label">プランごとのデータの扱いの違い</div>
+    <div class="security-box" style="margin-bottom:28px;">
+      <div class="security-box-head">🔐 無料プランと有料プランで何が違う？</div>
+      <table class="sec-table">
+        <thead>
+          <tr><th>確認ポイント（わかりやすく）</th><th>無料 / Advanced プラン</th><th>Workspace Business / Enterprise</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>あなたの入力内容がAIの学習に使われる？<span class="tref"><a href="#g-learning">→ 用語集</a></span></td>
+            <td class="sec-ng">使われる（設定で変更できない場合あり）</td>
+            <td class="sec-ok">✓ Enterprise は使われない（保証あり）</td>
+          </tr>
+          <tr>
+            <td>Googleの社員が会話内容を見ることがある？</td>
+            <td class="sec-ng">品質改善目的で確認される場合がある</td>
+            <td class="sec-ok">✓ Workspace 設定で制限できる</td>
+          </tr>
+          <tr>
+            <td>外部の専門機関が安全性を審査・認定している？<span class="tref"><a href="#g-soc2">→ 用語集</a></span></td>
+            <td>なし</td>
+            <td class="sec-ok">✓ 国際的な複数の審査機関が認定</td>
+          </tr>
+          <tr>
+            <td>情報の扱いについて法的な契約を書面で結べる？<span class="tref"><a href="#g-dpa">→ 用語集</a></span></td>
+            <td class="sec-ng">結べない</td>
+            <td class="sec-ok">✓ Google との法的契約が可能</td>
+          </tr>
+          <tr>
+            <td>スタッフの使用履歴・記録が管理者に残る？<span class="tref"><a href="#g-log">→ 用語集</a></span></td>
+            <td class="sec-ng">残らない</td>
+            <td class="sec-ok">✓ Workspace で記録・管理できる</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sec-label">守秘義務（弁護士法第23条）の観点からの評価</div>
+    <div class="conf-box warn">
+      <div class="conf-icon">⚠️</div>
+      <div class="conf-body">
+        <h4>Workspace Business 以上なら条件付きで使用できます</h4>
+        <p>管理者が設定画面で「Googleへのデータ提供をオフにする」ことで、入力内容が学習に使われなくなります。ただし<strong>この設定は必ず確認が必要</strong>で、デフォルトでは保護されていない場合があります。Workspace Enterprise では学習利用なしが保証され、法的な利用契約も締結できます。<br>
+        <strong>安全に使うための条件：</strong>① Workspace Business 以上を契約する　② 管理者画面でデータ保護をオンにする　③ スタッフに入力ルールを周知する</p>
+      </div>
+    </div>
+    <div class="conf-box danger" style="margin-top:12px;">
+      <div class="conf-icon">🚫</div>
+      <div class="conf-body">
+        <h4>無料版では機密情報の入力は絶対に避けてください</h4>
+        <p>無料版のGeminiは、Googleの利用規約により入力内容を<strong>Google社員が確認する可能性があります</strong>。依頼人の氏名・事件内容・個人情報は絶対に入力しないでください。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     TOOL 4: NOTEBOOKLM
+============================================================ -->
+<section class="tool-section" id="notebooklm">
+  <div class="wrap">
+    <div class="tool-header">
+      <div class="tool-icon" style="background:#f0f8ff;">📓</div>
+      <div class="tool-meta">
+        <div class="maker">Google（アメリカ）</div>
+        <h2>NotebookLM</h2>
+        <div class="tool-tagline">複数のPDFを丸ごと読んで質問に答えるAI</div>
+        <div class="tool-tags">
+          <span class="tag teal">PDF複数同時処理</span>
+          <span class="tag">文書整理</span>
+          <span class="tag">無料で使える</span>
+          <span class="tag gold">引用元が明確</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-label">活用例・メリット・デメリット</div>
+    <div class="three-col">
+      <div class="col-card usecase">
+        <h3 class="usecase-h">⚖ こんな業務に使える</h3>
+        <ul>
+          <li>大量の判例集・法律書を横断して検索</li>
+          <li>証拠書類を大量に読み込んで整理・カテゴリ分け</li>
+          <li>複数の資料から関連する記述を一括で抽出</li>
+          <li>資料全体の要約を音声（ポッドキャスト形式）で生成</li>
+          <li>「この契約書でXXについて書かれた箇所は？」と質問して該当箇所を即特定</li>
+        </ul>
+      </div>
+      <div class="col-card pros">
+        <h3 class="pros-h">◎ メリット</h3>
+        <ul>
+          <li>Googleアカウントがあれば無料で今日から使える</li>
+          <li>PDFを最大50冊まとめてアップロードして横断検索できる</li>
+          <li>回答に「どの資料の何ページ目か」が引用で表示される</li>
+        </ul>
+      </div>
+      <div class="col-card cons">
+        <h3 class="cons-h">✗ デメリット・注意点</h3>
+        <ul>
+          <li>文書を「作成・生成」するのは苦手（読む・整理専門のツール）</li>
+          <li>無料版はデータ保護の保証が弱く、機密書類のアップロードは注意が必要</li>
+          <li>インターネット上の最新情報は取得できない（アップロードした資料の中だけ検索）</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec-label">料金プラン</div>
+    <div class="pricing-table-wrap">
+      <table class="pricing-table">
+        <thead>
+          <tr><th>プラン</th><th>月額費用（目安）</th><th>主な特徴</th><th>こんな方向け</th><th>機密情報の入力</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>無料 <span class="plan-badge plan-free">Free</span></td>
+            <td>0円</td>
+            <td>PDF最大50冊・回数制限あり。Googleアカウントのみで利用可</td>
+            <td>まず試してみたい方</td>
+            <td>❌ 機密書類はアップロードしない</td>
+          </tr>
+          <tr>
+            <td>NotebookLM Plus<br><small>（Workspace Business 経由）</small> <span class="plan-badge plan-paid">複数人</span></td>
+            <td>Workspace Business プランに含む<br>（約1,900円/人/月〜）</td>
+            <td>容量・回数の上限が大幅に拡大。管理者によるデータ保護設定が可能</td>
+            <td>Google Workspaceを使っている事務所</td>
+            <td>⚠️ 管理者の設定確認が必要</td>
+          </tr>
+          <tr>
+            <td>Workspace Enterprise 経由 <span class="plan-badge plan-top">法人</span></td>
+            <td>要相談</td>
+            <td>最高水準のデータ保護。法的な利用契約を結べる</td>
+            <td>高い機密要件がある事務所</td>
+            <td>✅ 適切な設定のもとで安全</td>
+          </tr>
+        </tbody>
+        <tfoot><tr><td colspan="5">※ NotebookLM は Google Workspace の上位プランに含まれる形で提供されています。</td></tr></tfoot>
+      </table>
+    </div>
+
+    <div class="sec-label">プランごとのデータの扱いの違い</div>
+    <div class="security-box" style="margin-bottom:28px;">
+      <div class="security-box-head">🔐 無料版と有料版で何が違う？</div>
+      <table class="sec-table">
+        <thead>
+          <tr><th>確認ポイント（わかりやすく）</th><th>無料版</th><th>Workspace Business / Enterprise</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>アップロードした書類がAIの学習に使われる？<span class="tref"><a href="#g-learning">→ 用語集</a></span></td>
+            <td class="sec-mid">Google 利用規約に準拠（曖昧）</td>
+            <td class="sec-ok">✓ Enterprise は使われない（保証）</td>
+          </tr>
+          <tr>
+            <td>Googleの社員が書類内容を見ることがある？</td>
+            <td class="sec-mid">可能性あり</td>
+            <td class="sec-ok">✓ Workspace 設定で制限できる</td>
+          </tr>
+          <tr>
+            <td>外部の専門機関が安全性を審査・認定している？<span class="tref"><a href="#g-soc2">→ 用語集</a></span></td>
+            <td>なし</td>
+            <td class="sec-ok">✓ 国際認定あり</td>
+          </tr>
+          <tr>
+            <td>情報の扱いについて法的な契約を書面で結べる？<span class="tref"><a href="#g-dpa">→ 用語集</a></span></td>
+            <td class="sec-ng">結べない</td>
+            <td class="sec-ok">✓ Google との法的契約が可能</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sec-label">守秘義務（弁護士法第23条）の観点からの評価</div>
+    <div class="conf-box warn">
+      <div class="conf-icon">⚠️</div>
+      <div class="conf-body">
+        <h4>Workspace Business 以上なら条件付きで使用できます</h4>
+        <p>証拠書類・判例集など<strong>公開されている資料</strong>の整理・検索に強く、Workspace Business 以上の契約かつデータ保護設定を正しく行えば業務に活用できます。<br>
+        <strong>無料版は</strong>依頼人の個人情報が含まれる書類をアップロードすることは避けてください。公開されている法律書・判例集のPDFは活用可能です。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     TOOL 5: GENSPARK
+============================================================ -->
+<section class="tool-section" id="genspark">
+  <div class="wrap">
+    <div class="tool-header">
+      <div class="tool-icon" style="background:#fff0f8;">⚡</div>
+      <div class="tool-meta">
+        <div class="maker">Genspark AI（アメリカ）</div>
+        <h2>Genspark</h2>
+        <div class="tool-tagline">複数のAIが協力して深く調べてくれるリサーチAI</div>
+        <div class="tool-tags">
+          <span class="tag">深いリサーチ</span>
+          <span class="tag">自動レポート生成</span>
+          <span class="tag red">新興サービス</span>
+          <span class="tag gold">公開情報調査向き</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="danger-banner" style="background:#fff8e1; border:1px solid #e8d8aa; color:var(--ink);">
+      <div class="db-icon" style="font-size:22px;">⚠️</div>
+      <div>
+        <h3 style="color:var(--warn); font-size:14px; margin-bottom:4px;">機密情報の入力は避けてください</h3>
+        <p style="font-size:13px; color:var(--gray);">Genspark は比較的新しいサービスで、データの取り扱いポリシーが不明瞭な点があります。<strong style="color:var(--ink);">依頼人情報・事件内容など機密性の高い情報は入力しないでください。</strong>公開情報の調査・リサーチ目的に限って活用することを推奨します。</p>
+      </div>
+    </div>
+
+    <div class="sec-label">活用例・メリット・デメリット</div>
+    <div class="three-col">
+      <div class="col-card usecase">
+        <h3 class="usecase-h">⚖ 使える場面（公開情報のみ）</h3>
+        <ul>
+          <li>取引先・相手方企業の公開情報の事前調査</li>
+          <li>業界動向・法規制変更のリサーチ</li>
+          <li>競合する事務所の公開情報の収集</li>
+          <li>法改正の背景・趣旨についての情報収集</li>
+          <li>複数の情報源をまとめたリサーチレポートの自動作成</li>
+        </ul>
+      </div>
+      <div class="col-card pros">
+        <h3 class="pros-h">◎ メリット</h3>
+        <ul>
+          <li>複数のAIが同時に調べて情報を統合してくれる</li>
+          <li>調査結果を自動でレポート形式にまとめてくれる</li>
+          <li>複雑なリサーチ作業の時間を大幅に短縮できる</li>
+        </ul>
+      </div>
+      <div class="col-card cons">
+        <h3 class="cons-h">✗ デメリット・注意点</h3>
+        <ul>
+          <li>まだ新しいサービスで実績・信頼性の積み上げが少ない</li>
+          <li>日本語のサポートがまだ弱く、回答精度にムラがある</li>
+          <li>データの扱いポリシーが他のサービスより不透明</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec-label">料金プラン</div>
+    <div class="pricing-table-wrap">
+      <table class="pricing-table">
+        <thead>
+          <tr><th>プラン</th><th>月額費用（目安）</th><th>主な特徴</th><th>こんな方向け</th><th>機密情報の入力</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>無料 <span class="plan-badge plan-free">Free</span></td>
+            <td>0円</td>
+            <td>回数制限あり</td>
+            <td>試しに機能を確認したい方</td>
+            <td>❌ 入力しないでください</td>
+          </tr>
+          <tr>
+            <td>Pro <span class="plan-badge plan-paid">個人</span></td>
+            <td>約3,000〜5,000円/月</td>
+            <td>利用制限が拡大。より深いリサーチが可能</td>
+            <td>公開情報のリサーチ目的</td>
+            <td>❌ 入力しないでください</td>
+          </tr>
+          <tr>
+            <td>Enterprise <span class="plan-badge plan-top">法人</span></td>
+            <td>要相談</td>
+            <td>詳細は要問合せ</td>
+            <td>情報が少なく現時点では評価困難</td>
+            <td>⚠️ 要確認（推奨しない）</td>
+          </tr>
+        </tbody>
+        <tfoot><tr><td colspan="5">※ サービス内容・料金は変更される場合があります。導入前に必ず公式サイトで最新情報をご確認ください。</td></tr></tfoot>
+      </table>
+    </div>
+
+    <div class="sec-label">守秘義務（弁護士法第23条）の観点からの評価</div>
+    <div class="conf-box danger">
+      <div class="conf-icon">🚫</div>
+      <div class="conf-body">
+        <h4>機密情報の入力は避け、公開情報の調査に限って活用してください</h4>
+        <p>データの扱いに関するポリシーが不透明で、現時点では機密性の高い弁護士業務への導入は推奨しません。<strong>依頼人情報・事件内容・非公開の文書は絶対に入力しないでください。</strong><br>
+        活用するとすれば、誰でも見られる公開情報のリサーチ補助ツールとしての利用に限定することを強くお勧めします。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     TOOL 6: PERPLEXITY
+============================================================ -->
+<section class="tool-section" id="perplexity">
+  <div class="wrap">
+    <div class="tool-header">
+      <div class="tool-icon" style="background:#f0f8ff;">🔍</div>
+      <div class="tool-meta">
+        <div class="maker">Perplexity AI（アメリカ）</div>
+        <h2>Perplexity</h2>
+        <div class="tool-tagline">出典つきでリアルタイムに調べてくれる検索AI</div>
+        <div class="tool-tags">
+          <span class="tag teal">最新情報対応</span>
+          <span class="tag">出典URL付き</span>
+          <span class="tag">法改正調査向き</span>
+          <span class="tag">使いやすい</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-label">活用例・メリット・デメリット</div>
+    <div class="three-col">
+      <div class="col-card usecase">
+        <h3 class="usecase-h">⚖ こんな業務に使える</h3>
+        <ul>
+          <li>最新の法改正・施行規則の内容を素早く確認</li>
+          <li>最近の判例・裁判例の検索と概要把握</li>
+          <li>官報・パブリックコメントの内容確認</li>
+          <li>海外の法制度・条約の内容を調査</li>
+          <li>取引先企業の最新ニュース・動向を把握</li>
+        </ul>
+      </div>
+      <div class="col-card pros">
+        <h3 class="pros-h">◎ メリット</h3>
+        <ul>
+          <li>今日の法改正情報もリアルタイムで調べられる</li>
+          <li>全ての回答に情報源のURLが表示される（信頼性が確認できる）</li>
+          <li>検索エンジンに近い操作感で、誰でも即日使い始められる</li>
+        </ul>
+      </div>
+      <div class="col-card cons">
+        <h3 class="cons-h">✗ デメリット・注意点</h3>
+        <ul>
+          <li>長い文書の作成・契約書レビューは苦手（検索が主な用途）</li>
+          <li>アップロードした書類を分析する機能は限定的</li>
+          <li>上位プランの情報保護機能はまだ発展途上</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec-label">料金プラン</div>
+    <div class="pricing-table-wrap">
+      <table class="pricing-table">
+        <thead>
+          <tr><th>プラン</th><th>月額費用（目安）</th><th>主な特徴</th><th>こんな方向け</th><th>機密情報の入力</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>無料 <span class="plan-badge plan-free">Free</span></td>
+            <td>0円</td>
+            <td>1日の検索回数に制限あり。基本的な検索機能は利用可</td>
+            <td>法改正情報を時々調べたい方</td>
+            <td>❌ 入力しないでください</td>
+          </tr>
+          <tr>
+            <td>Pro <span class="plan-badge plan-paid">個人</span></td>
+            <td>約3,000円/月</td>
+            <td>検索回数が大幅に拡大。より高度なモデルを使用可。ファイルアップロード可</td>
+            <td>日常的に法令調査を行う弁護士</td>
+            <td>⚠️ 公開情報の調査のみ推奨</td>
+          </tr>
+          <tr>
+            <td>Business <span class="plan-badge plan-paid">複数人</span></td>
+            <td>約1,000円〜/人/月</td>
+            <td>チームでの利用管理。データの学習利用を制限できる</td>
+            <td>事務所全体で法令調査に使いたい場合</td>
+            <td>⚠️ 設定確認のうえ限定的に利用可</td>
+          </tr>
+          <tr>
+            <td>Enterprise Pro <span class="plan-badge plan-top">法人</span></td>
+            <td>要相談</td>
+            <td>より高い情報保護設定。法的な利用契約の相談が可能</td>
+            <td>高い機密要件がある事務所</td>
+            <td>⚠️ 要確認（発展途上）</td>
+          </tr>
+        </tbody>
+        <tfoot><tr><td colspan="5">※ Perplexity は主に「調べる」ツールです。依頼人情報の入力は用途に合わないため不要です。</td></tr></tfoot>
+      </table>
+    </div>
+
+    <div class="sec-label">プランごとのデータの扱いの違い</div>
+    <div class="security-box" style="margin-bottom:28px;">
+      <div class="security-box-head">🔐 無料プランと有料プランで何が違う？</div>
+      <table class="sec-table">
+        <thead>
+          <tr><th>確認ポイント（わかりやすく）</th><th>無料 / Pro プラン</th><th>Business / Enterprise Pro</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>あなたの入力内容がAIの学習に使われる？<span class="tref"><a href="#g-learning">→ 用語集</a></span></td>
+            <td class="sec-ng">使われる場合がある</td>
+            <td class="sec-mid">Business は一部制限できる</td>
+          </tr>
+          <tr>
+            <td>外部の専門機関が安全性を審査・認定している？<span class="tref"><a href="#g-soc2">→ 用語集</a></span></td>
+            <td>なし</td>
+            <td class="sec-mid">対応中（発展途上）</td>
+          </tr>
+          <tr>
+            <td>情報の扱いについて法的な契約を書面で結べる？<span class="tref"><a href="#g-dpa">→ 用語集</a></span></td>
+            <td class="sec-ng">結べない</td>
+            <td class="sec-mid">Enterprise Pro で相談可能</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sec-label">守秘義務（弁護士法第23条）の観点からの評価</div>
+    <div class="conf-box safe">
+      <div class="conf-icon">✅</div>
+      <div class="conf-body">
+        <h4>公開情報の法令調査には最適なツールです</h4>
+        <p>Perplexity は「調べる」ツールとして割り切って使う場合、守秘義務上のリスクは低くなります。なぜなら<strong>依頼人の情報を入力せず、法令・判例・公開情報のみを検索する用途</strong>であれば、機密情報を預ける必要がないからです。<br>
+        ただし、全てのAIツール同様、意図せず案件情報が含まれた質問文を入力しないよう注意が必要です。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     TOOL 7: MANUS
+============================================================ -->
+<section class="tool-section" id="manus">
+  <div class="wrap">
+    <div class="tool-header">
+      <div class="tool-icon" style="background:#fdf0ef;">🤖</div>
+      <div class="tool-meta">
+        <div class="maker">Monica Technologies（中国）</div>
+        <h2>Manus</h2>
+        <div class="tool-tagline">複雑な作業を自分で考えながら自動実行するAI</div>
+        <div class="tool-tags">
+          <span class="tag red">中国企業</span>
+          <span class="tag red">弁護士業務には非推奨</span>
+          <span class="tag">自律タスク実行</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="danger-banner">
+      <div class="db-icon">🚫</div>
+      <div>
+        <h3>弁護士業務での使用は推奨しません</h3>
+        <p>Manusの開発元は中国の企業です。入力した情報が中国国内のサーバーに保存される可能性があり、データの扱いに関する詳細が不透明です。依頼人の守秘義務を負う弁護士がこのツールに業務情報を入力することは、弁護士法第23条（守秘義務）の観点から大きなリスクがあります。</p>
+      </div>
+    </div>
+
+    <div class="sec-label">もし使うとしたら（公開情報のみ）</div>
+    <div class="three-col">
+      <div class="col-card usecase">
+        <h3 class="usecase-h">⚖ 使える可能性がある場面（限定的）</h3>
+        <ul>
+          <li>公開されている情報のみを使った調査・レポート作成</li>
+          <li>完全に非機密な社内業務の自動化（事務作業など）</li>
+          <li>依頼人情報を一切含まない資料のみでの作業</li>
+        </ul>
+      </div>
+      <div class="col-card pros">
+        <h3 class="pros-h">◎ 技術的な強み</h3>
+        <ul>
+          <li>複雑な多段階のタスクを自律的に実行できる</li>
+          <li>ブラウザ操作・ファイル処理を組み合わせた自動化が得意</li>
+          <li>人間が細かく指示しなくても目的を達成しようとする</li>
+        </ul>
+      </div>
+      <div class="col-card cons">
+        <h3 class="cons-h">✗ 弁護士業務での問題点</h3>
+        <ul>
+          <li>開発元が中国企業でデータの保存場所が不明</li>
+          <li>何をどう処理しているかAI自身の判断で動くため予測が難しい</li>
+          <li>守秘義務違反リスクが他のどのツールより高い</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec-label">守秘義務（弁護士法第23条）の観点からの評価</div>
+    <div class="conf-box danger">
+      <div class="conf-icon">🚫</div>
+      <div class="conf-body">
+        <h4>弁護士業務での使用は強く推奨しません</h4>
+        <p>開発元が中国企業であること、データの保存場所・利用方法が不透明であること、自律的に動作するため何をしているか把握しにくいこと——これらの理由から、<strong>依頼人の情報・事件に関する情報は絶対に入力しないでください</strong>。<br>
+        弁護士法第23条の守秘義務の観点から、このツールを弁護士業務に使用することは現時点では推奨できません。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     LOCAL AI
+============================================================ -->
+<section class="local-ai-section" id="local-ai">
+  <div class="wrap">
+    <div class="sec-label">オフライン型AI（ローカルAI）</div>
+    <h2 style="font-size:clamp(22px,3.5vw,32px); font-weight:900; margin-bottom:8px;">💻 インターネットに繋がずに<br>事務所内だけで動かすAI</h2>
+    <p style="color:rgba(255,255,255,.75); font-size:15px; margin-bottom:36px; max-width:600px;">
+      クラウドAI（ChatGPT・Claude等）が「外部のサーバー」を使うのとは違い、<br>オフライン型AIは事務所のパソコンの中だけで動きます。
+    </p>
+
+    <div class="local-what">
+      <strong>オフライン型AIとは？</strong>　インターネットに接続せず、事務所内のパソコン（またはサーバー）上でAIを動かす仕組みです。入力した情報が外部に送信されないため、<strong>情報漏洩のリスクがほぼゼロ</strong>になります。守秘義務の観点からは理想的な選択肢ですが、導入には技術的な準備が必要です。
+    </div>
+
+    <div class="sec-label">主なオフライン型AIツール</div>
+    <div class="local-tool-grid">
+      <div class="local-card">
+        <h3>Ollama</h3>
+        <div class="lc-sub">対象：IT担当者・技術者向け</div>
+        <p>パソコンにインストールして使うオープンソース（無料）のAI実行環境です。「Llama 3.1」「Mistral」「Qwen」などの高性能AIモデルをダウンロードして、インターネットなしで動かせます。操作は主に黒い画面（コマンドライン）を使うため、ある程度の技術知識が必要です。</p>
+        <div class="lc-spec">
+          <strong>動かすために必要なパソコンのスペック：</strong><br>
+          小さいモデル（8B）→ メモリ16GB程度のパソコンで動作可<br>
+          大きいモデル（70B）→ 高性能な専用グラフィックカード（GPU）が必要
+        </div>
+      </div>
+      <div class="local-card">
+        <h3>LM Studio</h3>
+        <div class="lc-sub">対象：比較的 IT に不慣れな方でも操作しやすい</div>
+        <p>見た目が整った画面（GUI）で操作できるオフライン型AIツールです。Ollamaと同様に無料で使えます。使いたいAIモデルをクリックしてダウンロードするだけで始められるため、黒い画面（コマンドライン）を使わなくてすみます。弁護士事務所のIT担当者が少ない環境でも導入しやすいのが特徴です。</p>
+        <div class="lc-spec">
+          <strong>動かすために必要なパソコンのスペック：</strong><br>
+          小さいモデル → メモリ16GB程度のパソコンで動作可<br>
+          高精度な使い方 → 専用グラフィックカード（GPU）があると快適
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-label">メリットとデメリット</div>
+    <div class="local-pros-cons">
+      <div class="local-pros">
+        <h4>◎ メリット（守秘義務の観点で優れている点）</h4>
+        <ul>
+          <li>入力した情報が外部に送信されない（情報漏洩リスクがほぼゼロ）</li>
+          <li>インターネットが繋がらない環境でも使える</li>
+          <li>月額費用がかからない（初期費用のみ）</li>
+          <li>データ学習の心配が一切ない</li>
+          <li>弁護士法第23条の守秘義務との整合性が最も取りやすい</li>
+        </ul>
+      </div>
+      <div class="local-cons">
+        <h4>✗ デメリット（導入の難しさと限界）</h4>
+        <ul>
+          <li>Claude・ChatGPTなどのクラウドAIと比べると回答精度が落ちる</li>
+          <li>日本語の法律文書への対応力は現時点で限定的</li>
+          <li>初期の設定・構築にITの専門知識が必要（一人では難しい）</li>
+          <li>AIモデルの更新・メンテナンスを自分たちで行う必要がある</li>
+          <li>パソコン・グラフィックカードなどの初期費用がかかる場合がある</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec-label">弁護士事務所への導入可能性</div>
+    <div class="feasibility-grid">
+      <div class="feasibility-card">
+        <div class="fc-badge fc-green">積極的に検討</div>
+        <h4>大規模事務所・機密案件特化</h4>
+        <p>IT担当者を雇用でき、高い機密性が求められる案件が多い大手事務所には現実的な選択肢です。初期投資50〜100万円程度（GPU搭載サーバー）から始められます。</p>
+      </div>
+      <div class="feasibility-card">
+        <div class="fc-badge fc-yellow">ITベンダーと協力すれば可能</div>
+        <h4>中規模事務所</h4>
+        <p>自力での構築は難しいですが、信頼できるITベンダーに構築・保守を依頼することで導入できます。まずはClaud TeamやChatGPT Teamで始めて、ニーズが高まったら移行を検討するのが現実的です。</p>
+      </div>
+      <div class="feasibility-card">
+        <div class="fc-badge fc-gray">当面はクラウドAIが現実的</div>
+        <h4>小規模・個人事務所</h4>
+        <p>IT担当者の確保や初期費用の観点から、現時点ではClaudeやChatGPTのTeamプランの方が費用対効果が高いです。将来の選択肢として情報収集しておくことを推奨します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     GLOSSARY
+============================================================ -->
+<section class="glossary-section" id="glossary">
+  <div class="wrap">
+    <div class="sec-label">用語説明ページ</div>
+    <h2 style="font-size:clamp(20px,3vw,28px); font-weight:900; color:var(--navy); margin-bottom:8px;">📖 AIカタログに出てくる言葉の説明</h2>
+    <p class="lead" style="font-size:14px; color:var(--gray); margin-bottom:40px; max-width:600px;">
+      カタログ内で参照された専門用語を、IT知識がなくてもわかるように説明します。
+    </p>
+
+    <div class="glossary-grid">
+
+      <!-- データ学習 -->
+      <div class="glossary-card" id="g-learning">
+        <div class="gc-head">
+          <div class="gc-icon">🧠</div>
+          <div>
+            <div class="gc-term">データ学習・学習への利用</div>
+            <div class="gc-en">AI Training / Data Usage for Training</div>
+          </div>
+        </div>
+        <div class="gc-body">
+          <span class="gc-summary">AIが賢くなるためにあなたの入力を使うこと</span>
+          <p>AIは大量の文章を読み込んで回答の精度を上げていきます。「学習に使う」とは、あなたがAIに送った質問や文章を、そのAIの次世代版を作る材料にすることを意味します。</p>
+          <p>無料プランでは多くの場合、この学習が許可されています。<strong>有料の上位プランでは「学習に使わない」と保証</strong>しているサービスが多く、弁護士業務ではその保証があるプランを選ぶ必要があります。</p>
+          <div class="gc-impact">
+            <strong>弁護士への影響：</strong>依頼人の情報が学習データとして使われると、理論上は将来の別のユーザーへの回答に影響する可能性があります。守秘義務の観点から、学習に使われないプランの選択が重要です。
+          </div>
+        </div>
+      </div>
+
+      <!-- 外部安全審査（SOC 2） -->
+      <div class="glossary-card" id="g-soc2">
+        <div class="gc-head">
+          <div class="gc-icon">🔍</div>
+          <div>
+            <div class="gc-term">外部専門機関による安全審査</div>
+            <div class="gc-en">SOC 2 / ISO 27001 Certification</div>
+          </div>
+        </div>
+        <div class="gc-body">
+          <span class="gc-summary">第三者が「本当に安全か」を定期的に確認している</span>
+          <p>AIの開発会社が「うちは安全です」と言うだけでなく、その会社とは無関係の外部の監査機関（会計事務所のような専門機関）が、実際に安全基準を満たしているか毎年審査する仕組みです。</p>
+          <p><strong>SOC 2</strong>（アメリカ発）と<strong>ISO 27001</strong>（国際規格）は、その審査を通過した証明書です。銀行・病院・大企業が使うサービスに求められる基準と同じレベルです。</p>
+          <div class="gc-impact">
+            <strong>弁護士への影響：</strong>これらの認定を取得しているサービスは、情報管理の仕組みが外部のプロに確認されています。依頼人の情報を扱う場合は、この認定があるプランを選ぶことが安全性の目安になります。
+          </div>
+        </div>
+      </div>
+
+      <!-- DPA -->
+      <div class="glossary-card" id="g-dpa">
+        <div class="gc-head">
+          <div class="gc-icon">📝</div>
+          <div>
+            <div class="gc-term">情報取扱いに関する法的契約</div>
+            <div class="gc-en">DPA（Data Processing Agreement）</div>
+          </div>
+        </div>
+        <div class="gc-body">
+          <span class="gc-summary">「あなたの情報をこう扱います」という書面での約束</span>
+          <p>AIサービスに情報を預ける際に、AI会社が「あなたの情報をどのように扱うか」「万が一漏洩した場合の責任はどうなるか」を<strong>法的な書類として取り交わす契約</strong>のことです。</p>
+          <p>口頭での約束や利用規約への同意とは異なり、法的拘束力のある書面で具体的な条件を定めるため、問題発生時に責任の所在を明確にできます。</p>
+          <div class="gc-impact">
+            <strong>弁護士への影響：</strong>弁護士として情報の扱いを厳格に管理したい場合、DPAを締結できるプランを選ぶことで、AI会社との間に法的な合意が生まれます。Enterprise プランで対応しているサービスが多いです。
+          </div>
+        </div>
+      </div>
+
+      <!-- 操作記録（監査ログ） -->
+      <div class="glossary-card" id="g-log">
+        <div class="gc-head">
+          <div class="gc-icon">📋</div>
+          <div>
+            <div class="gc-term">スタッフの操作記録（ログ）</div>
+            <div class="gc-en">Audit Log / Access Log</div>
+          </div>
+        </div>
+        <div class="gc-body">
+          <span class="gc-summary">誰がいつ何をしたかが自動で記録される仕組み</span>
+          <p>「誰が・いつ・どのAIを使って・何を入力したか」を自動で記録する機能です。クレジットカードの明細のように、利用履歴が一覧で確認できます。</p>
+          <p>事務所の管理者が定期的に確認することで、<strong>スタッフが正しいルールを守っているかをチェック</strong>できます。情報漏洩が疑われた際の調査にも使えます。</p>
+          <div class="gc-impact">
+            <strong>弁護士への影響：</strong>スタッフが禁止されている情報（依頼人情報など）をAIに入力していないかを事後確認できます。Team・Enterprise プランで使えることが多く、内部統制の観点から重要な機能です。
+          </div>
+        </div>
+      </div>
+
+      <!-- SSO -->
+      <div class="glossary-card" id="g-sso">
+        <div class="gc-head">
+          <div class="gc-icon">🔑</div>
+          <div>
+            <div class="gc-term">ID統合管理（シングルサインオン）</div>
+            <div class="gc-en">SSO（Single Sign-On）</div>
+          </div>
+        </div>
+        <div class="gc-body">
+          <span class="gc-summary">一つのIDで複数のサービスにまとめてログインできる</span>
+          <p>普段使っているMicrosoftやGoogleのID・パスワードで、AIサービスにもそのままログインできる仕組みです。サービスごとに別々のパスワードを覚える必要がなくなります。</p>
+          <p><strong>最大のメリットは管理のしやすさ</strong>です。スタッフが退職した際に、MicrosoftやGoogleのIDを停止するだけで、連携しているAIサービスへのアクセスも自動的に切れます。</p>
+          <div class="gc-impact">
+            <strong>弁護士への影響：</strong>退職したスタッフがAIサービスに引き続きアクセスするリスクを防げます。情報セキュリティの観点から、複数のツールを使う事務所では重要な機能です。
+          </div>
+        </div>
+      </div>
+
+      <!-- 医療情報保護基準（HIPAA） -->
+      <div class="glossary-card" id="g-hipaa">
+        <div class="gc-head">
+          <div class="gc-icon">🏥</div>
+          <div>
+            <div class="gc-term">医療機関と同水準の情報保護</div>
+            <div class="gc-en">HIPAA（米国医療情報保護法）</div>
+          </div>
+        </div>
+        <div class="gc-body">
+          <span class="gc-summary">「医療並みの厳しい基準で情報を守っている」という意味</span>
+          <p>HIPAAとはアメリカの医療情報保護法です。患者の個人情報を扱う病院・医療機関向けに定められた非常に厳しい情報管理基準です。</p>
+          <p>法律事務所はHIPAAの対象ではありませんが、AIサービスが「HIPAA対応」と謳っている場合は、<strong>医療機関で使えるレベルの情報保護水準を持っている</strong>という意味になります。</p>
+          <div class="gc-impact">
+            <strong>弁護士への影響：</strong>法律サービスに直接義務づけられるものではありませんが、この基準を満たしているサービスは最高水準の情報保護を提供しているとみなせます。Enterprise プランの選択肢として参考にしてください。
+          </div>
+        </div>
+      </div>
+
+      <!-- 欧州個人情報保護法（GDPR） -->
+      <div class="glossary-card" id="g-gdpr">
+        <div class="gc-head">
+          <div class="gc-icon">🇪🇺</div>
+          <div>
+            <div class="gc-term">ヨーロッパの個人情報保護ルール</div>
+            <div class="gc-en">GDPR（General Data Protection Regulation）</div>
+          </div>
+        </div>
+        <div class="gc-body">
+          <span class="gc-summary">EU発の世界で最も厳しい個人情報保護のルール</span>
+          <p>ヨーロッパ連合（EU）が定めた個人情報保護に関する法律です。日本の個人情報保護法よりも罰則が厳しく、違反した企業には売上の最大4%または2,000万ユーロ（約32億円）という巨額の制裁金が科される場合があります。</p>
+          <p>「GDPR対応」と記載されているAIサービスは、この厳しいヨーロッパの基準を満たしている、つまり<strong>ヨーロッパのどの企業にも安全だと認められたレベル</strong>の情報管理をしています。</p>
+          <div class="gc-impact">
+            <strong>弁護士への影響：</strong>EU在住の依頼人がいる場合や、EU企業との取引に関わる案件を扱う場合は特に参考になります。一般的な日本の弁護士業務では直接義務ではありませんが、信頼性の指標になります。
+          </div>
+        </div>
+      </div>
+
+      <!-- エンドツーエンド暗号化 -->
+      <div class="glossary-card" id="g-e2e">
+        <div class="gc-head">
+          <div class="gc-icon">🔐</div>
+          <div>
+            <div class="gc-term">通信の暗号化</div>
+            <div class="gc-en">Encryption / End-to-End Encryption</div>
+          </div>
+        </div>
+        <div class="gc-body">
+          <span class="gc-summary">情報を「鍵のかかった箱」に入れて送る技術</span>
+          <p>AIへの入力内容をインターネット経由で送る際に、盗み見られても内容がわからないよう「暗号化」（文字を誰にも読めないパズルに変換）して送る技術です。銀行のオンラインバンキングや、LINEのメッセージ送信と同じ仕組みです。</p>
+          <p>主要なAIサービス（Claude・ChatGPT・Gemini等）はいずれも通信を暗号化しており、通信途中で情報が盗まれるリスクは非常に低いです。</p>
+          <div class="gc-impact">
+            <strong>弁護士への影響：</strong>「通信が暗号化されているから安全」は、あくまで「インターネット上での移動中が安全」という意味です。送った先のサーバーでどう扱われるか（学習に使われるか等）は別の問題のため、プランの確認が依然として重要です。
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="margin-top:36px; background:var(--safe-bg); border-radius:var(--radius); padding:22px 26px; border-left:5px solid var(--safe);">
+      <h3 style="font-size:15px; font-weight:800; color:var(--safe); margin-bottom:8px;">💡 用語を覚えるより大切なこと</h3>
+      <p style="font-size:13.5px; color:var(--gray); line-height:1.8;">
+        専門用語を全部理解しなくても、AIを安全に使うためのポイントはシンプルです。<br>
+        <strong style="color:var(--ink);">① 有料の Team・Business プラン以上を使う（無料プランは使わない）</strong><br>
+        <strong style="color:var(--ink);">② 依頼人の氏名・事件内容・個人情報は入力しない（絶対に）</strong><br>
+        <strong style="color:var(--ink);">③ 事務所内でAI利用のルールを書面で定める</strong><br>
+        <strong style="color:var(--ink);">④ スタッフに研修を実施する</strong><br>
+        この4点を守ることが、どんな専門用語を理解するよりも実際のリスク軽減につながります。
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer>
+  <div class="wrap">
+    <strong>弁護士のためのAIカタログ 2026</strong><br>
+    守秘義務を守りながらAIを正しく活用するために。各ツールの利用規約・データポリシーは随時変更されます。導入前に必ず最新の公式情報をご確認ください。<br>
+    本カタログは情報提供を目的としており、法的アドバイスを構成するものではありません。
+    <div class="version">v2.0 — 全7ツール＋オフライン型AI＋用語説明ページ収録</div>
+  </div>
+</footer>
+
+</body>
+</html>
