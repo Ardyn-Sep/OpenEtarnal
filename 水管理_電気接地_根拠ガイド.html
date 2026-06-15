@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>水管理施設 実施設計（電気・接地分野）根拠ガイド ― 初心者向け</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --panel:#ffffff; --ink:#1d2733; --sub:#5b6776;
+    --line:#e2e6eb; --accent:#1f6feb; --accent-d:#0b4fb8;
+    --fact:#1a7f43; --factbg:#e7f5ec;
+    --quasi:#1f6feb; --quasibg:#e8f1fd;
+    --guess:#9a6a00; --guessbg:#fbf2dd;
+    --check:#b3261e; --checkbg:#fbe9e7;
+    --note:#6b4fbb; --notebg:#efeafb;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Yu Gothic","Hiragino Kaku Gothic ProN","Meiryo",system-ui,sans-serif;
+    line-height:1.8; font-size:16px;
+  }
+  .wrap{max-width:980px; margin:0 auto; padding:0 20px 80px;}
+
+  /* header */
+  header.hero{
+    background:linear-gradient(135deg,#0b3a73 0%,#1f6feb 100%);
+    color:#fff; padding:42px 20px 36px; margin-bottom:28px;
+  }
+  header.hero .inner{max-width:980px; margin:0 auto;}
+  header.hero h1{font-size:26px; margin:0 0 8px; line-height:1.4;}
+  header.hero p{margin:4px 0; color:#dce8fb; font-size:14.5px;}
+  header.hero .tag{
+    display:inline-block; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.35);
+    border-radius:999px; padding:2px 12px; font-size:12.5px; margin-top:10px;
+  }
+
+  h2{
+    font-size:21px; margin:46px 0 14px; padding:10px 0 10px 14px;
+    border-left:6px solid var(--accent); background:#eef3fb;
+    border-radius:0 8px 8px 0; scroll-margin-top:16px;
+  }
+  h3{font-size:17px; margin:26px 0 10px; color:var(--accent-d); border-bottom:2px dotted var(--line); padding-bottom:5px;}
+  h4{font-size:15px; margin:18px 0 6px; color:var(--ink);}
+  p{margin:8px 0;}
+  a{color:var(--accent-d);}
+  small{color:var(--sub);}
+
+  /* panels */
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:20px 22px; margin:16px 0; box-shadow:0 1px 2px rgba(20,40,70,.04);}
+
+  /* confidence badges */
+  .badge{display:inline-block; font-size:11.5px; font-weight:700; padding:1px 8px; border-radius:6px; vertical-align:middle; white-space:nowrap; line-height:1.7;}
+  .b-fact{color:var(--fact); background:var(--factbg); border:1px solid #bfe3cc;}
+  .b-quasi{color:var(--quasi); background:var(--quasibg); border:1px solid #c4ddfa;}
+  .b-guess{color:var(--guess); background:var(--guessbg); border:1px solid #ecd9a3;}
+  .b-check{color:var(--check); background:var(--checkbg); border:1px solid #f3c4bf;}
+
+  /* legend */
+  .legend{display:flex; flex-wrap:wrap; gap:10px; margin:10px 0;}
+  .legend div{flex:1 1 210px; background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-size:13px;}
+
+  /* 5-part structure blocks */
+  .five{counter-reset:step; margin-top:10px;}
+  .five .step{
+    position:relative; padding:12px 14px 12px 52px; margin:10px 0;
+    background:#fbfcfe; border:1px solid var(--line); border-radius:10px;
+  }
+  .five .step::before{
+    counter-increment:step; content:counter(step);
+    position:absolute; left:12px; top:12px; width:28px; height:28px;
+    background:var(--accent); color:#fff; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px;
+  }
+  .five .step .lbl{font-weight:700; color:var(--accent-d); display:block; margin-bottom:2px; font-size:14px;}
+
+  /* tables */
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.5px; background:#fff;}
+  caption{caption-side:top; text-align:left; font-weight:700; color:var(--sub); padding:4px 0; font-size:13px;}
+  th,td{border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top;}
+  thead th{background:#eef3fb; color:var(--accent-d);}
+  tbody tr:nth-child(even){background:#fafbfc;}
+  .num{font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:700;}
+
+  /* callouts */
+  .note,.warn,.why{border-radius:10px; padding:12px 14px; margin:12px 0; font-size:14px;}
+  .note{background:var(--notebg); border:1px solid #d6caf0;}
+  .why{background:var(--factbg); border:1px solid #bfe3cc;}
+  .warn{background:var(--checkbg); border:1px solid #f3c4bf;}
+  .note b,.warn b,.why b{display:inline-block; margin-bottom:2px;}
+
+  /* glossary inline term */
+  .term{border-bottom:1.5px dotted var(--accent); cursor:help;}
+
+  /* TOC */
+  nav.toc{background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px 22px; margin:6px 0 10px;}
+  nav.toc h2{all:unset; font-size:17px; font-weight:700; color:var(--accent-d); display:block; margin-bottom:8px;}
+  nav.toc ol{margin:6px 0 0; padding-left:22px; columns:2; column-gap:30px;}
+  nav.toc li{margin:5px 0; break-inside:avoid;}
+  nav.toc a{text-decoration:none;}
+  nav.toc a:hover{text-decoration:underline;}
+
+  .backtop{font-size:12px; float:right; color:var(--sub); text-decoration:none;}
+  .backtop:hover{color:var(--accent);}
+
+  ul.tight{margin:6px 0; padding-left:22px;}
+  ul.tight li{margin:4px 0;}
+
+  .src{font-size:12px; color:var(--sub); margin-top:6px;}
+  .src code{background:#f0f2f5; padding:1px 5px; border-radius:4px; font-size:11.5px; word-break:break-all;}
+
+  hr.soft{border:none; border-top:1px solid var(--line); margin:30px 0;}
+
+  /* print */
+  @media print{
+    body{background:#fff; font-size:11.5pt; line-height:1.6;}
+    .wrap{max-width:none; padding:0;}
+    header.hero{background:#0b3a73 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    .card,table,.note,.warn,.why,.five .step{break-inside:avoid;}
+    h2{break-after:avoid; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    h3,h4{break-after:avoid;}
+    nav.toc ol{columns:2;}
+    .backtop{display:none;}
+    a{color:var(--ink); text-decoration:none;}
+    .badge,thead th,.b-fact,.b-quasi,.b-guess,.b-check{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    .pagebreak{break-before:page;}
+  }
+  @media (max-width:640px){
+    nav.toc ol{columns:1;}
+    header.hero h1{font-size:21px;}
+    .five .step{padding-left:46px;}
+  }
+</style>
+</head>
+<body>
+<a id="top"></a>
+<header class="hero">
+  <div class="inner">
+    <h1>水管理施設 実施設計（電気・接地分野）<br>「根拠がわかる」初心者ガイド</h1>
+    <p>接地（A/B/C/D種）・等電位ボンディング・避雷器/SPD・受変電・電源・配線・屋外仕様・テレメータの“なぜ”を、出典付きで解説</p>
+    <p>作成：ETERNAL（企画レノ調査 → 統括ルーファウス編集）／ 版：2026-06-15</p>
+    <span class="tag">学習・参照用ドラフト ｜ 数値・条文は最終的に原典で確認のこと</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ============ はじめに ============ -->
+<section class="card" id="intro">
+  <h2 style="margin-top:0">はじめに ― この資料の使い方</h2>
+  <p>この資料は、水管理施設（河川・上下水道・農業用水などの遠隔監視／制御設備）の実施設計を<strong>これから手がける初心者が、「なぜこの仕様なのか」を根拠から理解する</strong>ために作りました。機器配置図によく出てくる電気設備について、各項目を次の<strong>5つの構成</strong>で必ず説明します。</p>
+  <div class="five">
+    <div class="step"><span class="lbl">これは何か（一言で）</span>その設備・項目が何者かを最短で。</div>
+    <div class="step"><span class="lbl">どういう状況・条件のとき設置するか</span>図面に登場する条件・トリガー。</div>
+    <div class="step"><span class="lbl">設置の理由・目的（なぜ必要か）</span>安全・機能・法令のどれを満たすためか。</div>
+    <div class="step"><span class="lbl">規格・数値の根拠</span>電技解釈・内線規程・JIS等の該当条文と「なぜその数値で足りるか」の理屈。</div>
+    <div class="step"><span class="lbl">設計時の注意点・つまずきやすい点</span>初心者が誤りやすいポイント。</div>
+  </div>
+
+  <h3>確度バッジの読み方（重要）</h3>
+  <p>根拠の確かさを4段階で明示します。<strong>推測と事実を必ず分けて</strong>読んでください。本資料の数値・条文番号は、最終的に<strong>原典（最新版）で照合</strong>してから設計に使ってください。</p>
+  <div class="legend">
+    <div><span class="badge b-fact">事実</span> 一次資料（条文・標準仕様書・JIS本文・官公庁PDF）で直接確認。</div>
+    <div><span class="badge b-quasi">準事実</span> 一次原本は未取得だが、複数の独立した二次情報が版・条文番号まで一致。実務上ほぼ確実。</div>
+    <div><span class="badge b-guess">推測</span> 二次情報・一般論ベース。考え方として妥当だが裏取りは不十分。</div>
+    <div><span class="badge b-check">要確認</span> 食い違い・不明点が残り、原本照合が必要。設計に使う前に必ず確認。</div>
+  </div>
+  <div class="warn">
+    <b>免責</b>本資料は学習・参照用のドラフトです。電技解釈は改正が頻繁で、内線規程・JISも改版されます。<strong>条文番号・数値・適用可否は所轄（電力会社・消防・自治体）と原典で最終確認</strong>してください。とくに <span class="badge b-check">要確認</span> 印の箇所は断定していません。
+  </div>
+</section>
+
+<!-- ============ 目次 ============ -->
+<nav class="toc" id="toc">
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#s0">0. 全体像 ― 水管理設備の電気系統</a></li>
+    <li><a href="#s1">1. 接地（アース）の基礎 ― なぜ接地するのか</a></li>
+    <li><a href="#s2">2. 接地の種別 A/B/C/D種 早見表</a></li>
+    <li><a href="#s2d">2-D. D種が「100Ωで足りる」根拠</a></li>
+    <li><a href="#s3">3. 等電位ボンディング（詳細）</a></li>
+    <li><a href="#s4">4. 避雷器・SPD（サージ防護）</a></li>
+    <li><a href="#s5">5. 受変電・変圧器・キュービクル</a></li>
+    <li><a href="#s6">6. UPS・非常用発電機</a></li>
+    <li><a href="#s7">7. 分電盤・動力盤・配線（ケーブル種別）</a></li>
+    <li><a href="#s8">8. 引込柱・引込開閉器箱・責任分界点</a></li>
+    <li><a href="#s9">9. 屋外設置の防水・防虫（IP等級）</a></li>
+    <li><a href="#s10">10. テレメータ・水位計（電源・接地・配線）</a></li>
+    <li><a href="#glossary">付録A. 初心者用語集</a></li>
+    <li><a href="#sources">付録B. 出典一覧</a></li>
+    <li><a href="#todo">付録C. 要確認・未確定リスト</a></li>
+  </ol>
+</nav>
+
+<!-- ============ 0. 全体像 ============ -->
+<section id="s0">
+  <h2>0. 全体像 ― 水管理設備の電気系統 <a class="backtop" href="#top">▲先頭へ</a></h2>
+  <div class="card">
+  <p>個別の機器に入る前に、電気が「どこから来て、どう守られ、どう末端へ届くか」の流れをつかみましょう。水管理施設の機器配置図は、ざっくり次の流れで読めます。</p>
+  <pre style="background:#0b3a73;color:#dce8fb;padding:16px;border-radius:10px;overflow:auto;font-size:13px;line-height:1.7;">
+電力会社の配電線
+   │  ＝＝ 責任分界点（PAS/UGS）＝＝  ← ここから先が自分の設備（8章）
+   ▼
+引込柱 → 引込開閉器箱
+   ▼
+受変電設備（キュービクル：高圧→低圧へ変圧）  ← 高圧受電のとき（5章）
+   │   └─ 避雷器（引込口）／SPD（雷・サージから守る・4章）
+   ▼
+分電盤・動力配電盤  ← 末端へ電気を分ける（7章）
+   │   └─ UPS・非常用発電機（停電でも監視を止めない・6章）
+   ▼
+末端機器：ポンプ／ゲート／計装盤／テレメータ子局・水位計（10章）
+   │
+   └─ すべての金属外箱は「接地」（1〜2章）＋「等電位ボンディング」（3章）で守る
+</pre>
+  <div class="note"><b>初心者の最重要ポイント</b>電気設備の仕様は、つきつめると <strong>「①感電（人を守る）／②火災・波及事故（設備と系統を守る）／③雷・サージ（機器を守る）／④停電（機能を止めない）」</strong> の4つのリスクへの対策です。どの仕様も、この4つのどれを満たすためかを意識すると“なぜ”が見えてきます。</div>
+  </div>
+</section>
+
+<!-- ============ 1. 接地の基礎 ============ -->
+<section id="s1">
+  <h2>1. 接地（アース）の基礎 ― なぜ接地するのか <a class="backtop" href="#top">▲先頭へ</a></h2>
+  <div class="card">
+  <div class="five">
+    <div class="step"><span class="lbl">これは何か</span>機器の金属製外箱などを、導体で<strong>大地（地面）につなぐ</strong>こと。地絡（漏電）電流や雷・サージを大地へ逃がす“放電路”を確保する。</div>
+    <div class="step"><span class="lbl">どういう状況で設置するか</span>原則として<strong>すべての電気機器の金属製外箱・盤・配管</strong>に施す。電圧区分（高圧/低圧・300V超/以下）で接地の「種類」が変わる（→2章）。</div>
+    <div class="step"><span class="lbl">理由・目的</span><b>感電防止</b>が第一。機器内部で絶縁が劣化して充電部が外箱に触れる（地絡）と、外箱に電圧が現れる。接地がないと、人が外箱に触れた瞬間に人体を通って大地へ電流が流れ感電する。接地があれば電流の大半は低抵抗の接地線へ流れ、外箱の電位（対地電圧）が下がる。あわせて<b>漏電遮断器を確実に動作</b>させ、<b>雷・サージの逃げ道</b>にもなる。</div>
+    <div class="step"><span class="lbl">規格・数値の根拠</span>接地の種類・抵抗値は <strong>電気設備の技術基準の解釈（電技解釈）第17条</strong>「接地工事の種類及び施設方法」で定める。<span class="badge b-quasi">準事実</span>（版＝20230310保局第2号／令和5年3月20日とされる）。詳細は2章。</div>
+    <div class="step"><span class="lbl">注意点・つまずき</span>「接地」と「等電位ボンディング」は別物（3章）。接地＝<em>大地への放電路</em>、ボンディング＝<em>金属部どうしの電位差をなくす</em>。両者はセットで設計する。また接地抵抗は土壌の乾湿・季節で変動するので、余裕をもった接地極設計が必要。</div>
+  </div>
+  <div class="why"><b>“接地抵抗が小さいほど安全”の直感</b>接地抵抗が小さい＝電流が流れやすい＝地絡時に外箱に残る電圧（対地電圧）が低い＝触れても危なくない。だから危険度の高い機器ほど低い抵抗値が要求される（高圧A種=10Ω、300V超C種=10Ω、300V以下D種=100Ω）。</div>
+  </div>
+</section>
+
+<!-- ============ 2. 接地種別 ============ -->
+<section id="s2">
+  <h2>2. 接地の種別 A/B/C/D種 早見表 <a class="backtop" href="#top">▲先頭へ</a></h2>
+  <div class="card">
+  <p>電技解釈第17条は接地を4種類に分けます。「どの機器に・どの種類を・抵抗いくつ以下で」施すかが図面・施工の根幹です。 <span class="badge b-quasi">準事実</span>（複数の二次情報が条文文言・数値で一致。原本最終照合を推奨）</p>
+  <table>
+    <caption>表2-1. 接地工事の種類（電技解釈 第17条）</caption>
+    <thead>
+      <tr><th>種別</th><th>接地抵抗値</th><th>0.5秒以内に自動遮断する装置があるときの緩和</th><th>主な適用対象</th><th>接地線（接地導体）の太さ</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">A種</td><td class="num">10Ω以下</td><td>（緩和なし）</td><td>高圧・特別高圧用機器の金属製外箱、<strong>避雷器</strong>など危険度大</td><td>引張強さ1.04kN以上 または 直径2.6mm以上の軟銅線</td></tr>
+      <tr><td class="num">B種</td><td class="num">150/I<sub>g</sub> Ω以下<br>（係数は遮断時間で変動）</td><td>—（計算式自体に時間条件が入る）</td><td>高圧/特別高圧と低圧を<strong>結合する変圧器の低圧側中性点</strong>等</td><td><span class="badge b-check">要確認</span> 二次情報で2.6mm説と4mm/2.46kN説が併存</td></tr>
+      <tr><td class="num">C種</td><td class="num">10Ω以下</td><td class="num">500Ω以下</td><td><strong>300V超</strong>の低圧用機器の金属製外箱等（感電危険度大）</td><td>引張強さ0.39kN以上 または 直径1.6mm以上の軟銅線</td></tr>
+      <tr><td class="num">D種</td><td class="num">100Ω以下</td><td class="num">500Ω以下</td><td><strong>300V以下</strong>の低圧用機器の金属製外箱等（水管理の多くの機器がここ）</td><td>引張強さ0.39kN以上 または 直径1.6mm以上の軟銅線</td></tr>
+    </tbody>
+  </table>
+
+  <h3>B種接地の計算式（係数の使い分け） <span class="badge b-quasi">準事実</span></h3>
+  <p>B種は固定値ではなく、変圧器高圧側の<span class="term" title="高圧電路で1線が地絡したときに流れる電流">1線地絡電流 I<sub>g</sub></span>で決まります。</p>
+  <ul class="tight">
+    <li>基本：<strong>接地抵抗 ≦ 150 / I<sub>g</sub></strong></li>
+    <li>高低圧混触時に低圧側を <strong>1秒を超え2秒以内</strong> に自動遮断 → 係数 <strong>300</strong>（300 / I<sub>g</sub>）</li>
+    <li>高低圧混触時に低圧側を <strong>1秒以内</strong> に自動遮断 → 係数 <strong>600</strong>（600 / I<sub>g</sub>）</li>
+  </ul>
+  <div class="note"><b>なぜB種だけ計算式なのか</b>B種は「高圧と低圧が万一くっついた（混触した）とき、低圧側に高圧が乗り移って家中・施設中が高電圧になるのを防ぐ」ための接地。危険の大きさが<em>高圧側の地絡電流の大きさ</em>で決まるので、固定値ではなく電流に応じた式になっている。速く遮断できるなら係数を大きく（抵抗値を緩く）できる。</div>
+
+  <h3>使い分けの考え方（初心者の整理）</h3>
+  <table>
+    <thead><tr><th>問い</th><th>答え</th></tr></thead>
+    <tbody>
+      <tr><td>高圧機器の外箱は？</td><td><strong>A種</strong>（10Ω）。避雷器もA種。</td></tr>
+      <tr><td>高圧/低圧をつなぐ変圧器の中性点は？</td><td><strong>B種</strong>（混触対策）。</td></tr>
+      <tr><td>低圧機器で 300V を<strong>超える</strong>外箱は？</td><td><strong>C種</strong>（10Ω）。</td></tr>
+      <tr><td>低圧機器で 300V <strong>以下</strong>の外箱は？</td><td><strong>D種</strong>（100Ω）。動力200V・制御100Vなど大半がここ。</td></tr>
+    </tbody>
+  </table>
+  <div class="warn"><b>つまずきポイント</b>「C種＝高圧」と誤解しがち。C/D種はどちらも<strong>低圧</strong>用で、境目は <strong>300V（超/以下）</strong>。高圧機器はA種。一部の二次情報には適用対象の説明に誤りが混じるので、必ず電技解釈第17条の原文で確認すること。<br>また<strong>C種の電流別電線サイズ表</strong>（30A以下1.6mm…等）は電技解釈本文ではなく内線規程／実務選定表の可能性が高い <span class="badge b-check">要確認</span>。</div>
+  <p class="src">出典：電技解釈 第17条（二次・複数一致）<code>sankosha.co.jp/earthing-systems/earthing-ministerial-ordinance/</code>／<code>ameblo.jp/denken3taisaku-mac/entry-12778730072.html</code>。一次原本（未照合）<code>meti.go.jp/.../dengikaishaku.pdf</code></p>
+  </div>
+
+  <!-- D種の根拠 -->
+  <div class="card" id="s2d">
+    <h3 style="margin-top:0">2-D. 「D種の接地抵抗はなぜ100Ω以下でよいのか」 ― 数値の出どころ</h3>
+    <p>依頼者が「根拠を説明できなかった」典型例。ここを丁寧にほどきます。</p>
+    <h4>① 条文が定めているのは“数値だけ”</h4>
+    <p>電技解釈第17条は「D種接地工事の接地抵抗値は <strong>100Ω以下</strong>（0.5秒以内に自動的に電路を遮断する装置を施設するときは <strong>500Ω以下</strong>）」と定めるのみで、<strong>「なぜ100Ωか」の理由は条文に書かれていません</strong> <span class="badge b-quasi">準事実</span>。だから“根拠”は、条文の背後にある<strong>安全設計の考え方</strong>を理解する必要があります。</p>
+    <h4>② 100Ωという数字が守ろうとしているもの＝「接触電圧」</h4>
+    <p>守りたいのは「漏電した機器に人が触れたとき、人体にかかる電圧（接触電圧）と、そこを流れる電流」を危険値未満に抑えること。<span class="badge b-guess">推測（一般論）</span></p>
+    <div class="why"><b>数字で感覚をつかむ</b>例えば 100V 機器が漏電し、機器外箱が D種接地（100Ω）でつながっているとします。回路の電源側にも接地（B種）があり、その合成と地絡電流で外箱の対地電圧が決まります。接地抵抗が小さいほど漏電電流は接地線側に流れ、外箱に残る電圧が下がります。<strong>100Ω以下なら、想定される地絡電流のもとで外箱の対地電圧（＝人が触れたときの接触電圧）が、人体に危険な電流を流さない範囲に収まる</strong>、というのが設計思想です。逆に抵抗が大きすぎると外箱電位が下がりきらず危険になります。</div>
+    <h4>③ なぜ「0.5秒以内遮断なら500Ωまで緩めてよい」のか</h4>
+    <p>人体への電撃の危険は <strong>「電流の大きさ × 流れる時間」</strong> で決まります（電撃の電流-時間許容特性。IEC 60479系の考え方）。<span class="badge b-guess">推測（一般論）</span> <span class="badge b-check">要確認</span>（IEC/JIS原典での裏付けは未照合）。たとえ接触電圧がやや高くても、<strong>漏電遮断器が0.5秒以内に電気を切る</strong>なら、危険な電流が人体に流れる<em>時間</em>が短く、致命的な影響（心室細動）に至りにくい。だから「速く切れる装置がある」ことと引き換えに、抵抗値を 100Ω→500Ω へ緩和してよい、という取引になっています。C種（10Ω→500Ω）も同じ理屈です。</p>
+    <h4>④ だからD種は「ゆるい」のではなく「条件付きで足りる」</h4>
+    <p>300V以下の低圧機器は、高圧機器（A種）や300V超（C種）に比べ地絡時の危険度が相対的に低い。<strong>危険度に応じて要求が段階化</strong>されていて、D種の100Ωは「300V以下の機器なら、この値で接触電圧を許容範囲に抑えられる」という合理的な落としどころなのです。</p>
+    <div class="warn"><b>初心者への注意</b>「100Ωはゆるいから雑でいい」ではありません。①土壌条件で接地抵抗は変動し、施工直後に100Ω以下でも乾季に上がることがある、②漏電遮断器（0.5秒遮断）の有無で要求が変わる＝<strong>遮断器とセットで成立する数値</strong>であることを忘れない。さらに精密に根拠を示すには、<strong>JIS／IECの電撃許容特性（IEC 60479-1 等）</strong>での裏付けが望ましい（本資料では未照合 <span class="badge b-check">要確認</span>）。</div>
+  </div>
+</section>
+
+<!-- ============ 3. 等電位ボンディング ============ -->
+<section id="s3" class="pagebreak">
+  <h2>3. 等電位ボンディング（詳細） <a class="backtop" href="#top">▲先頭へ</a></h2>
+  <div class="card">
+  <div class="five">
+    <div class="step"><span class="lbl">これは何か</span>離れた複数の金属部（機器外箱・金属配管・構造体鉄筋・接地極など）を導体や<span class="term" title="サージ防護デバイス。過電圧を逃がす素子">SPD</span>で接続し、<strong>それらの間の電位差をなくす（同じ電位にする）</strong>こと。</div>
+    <div class="step"><span class="lbl">どういう状況で行うか</span>建物・施設の<strong>引込部</strong>で金属配管・構造体・接地を主接地端子に集約（主等電位ボンディング）。水気の多い局所では追加で行う（補助等電位ボンディング）。雷保護では金属体・電源/通信線をSPD経由で等電位化（雷保護等電位ボンディング）。</div>
+    <div class="step"><span class="lbl">理由・目的</span>(1)<b>接触電圧の抑制</b>＝同時に触れる2つの金属部が等電位なら、間の電位差がほぼゼロになり感電電流が流れない。(2)<b>故障ループの低インピーダンス化</b>＝地絡電流の帰路が確実になり遮断器が速く動く。(3)<b>雷サージ時の電位上昇の均等化</b>＝系内が一斉に同じだけ持ち上がるので、機器間・線間の火花放電・絶縁破壊・計装機器損傷を防ぐ。</div>
+    <div class="step"><span class="lbl">規格・数値の根拠</span><strong>JIS C 60364-4-41</strong>（感電保護、IEC整合）411.3.1.2（主/保護等電位ボンディング）・415.2（補助等電位ボンディング）。<strong>JIS A 4201:2003</strong>（建築物等の雷保護）1.2.8・3.1.2〜3.1.4。上位一般原則は <strong>JIS Z 9290-1</strong>（IEC 62305整合）。実務細則は<strong>内線規程 JEAC 8001-2022</strong>の接地（1350節系）。 <span class="badge b-quasi">準事実</span></div>
+    <div class="step"><span class="lbl">注意点・つまずき</span><strong>接地とボンディングは別物</strong>（下表）。また<strong>電技解釈には等電位ボンディングの体系的な直接規定がない</strong>＝根拠はIEC整合のJISと内線規程側にある、という国内の建付けを誤解しやすい。</div>
+  </div>
+
+  <h3>3-1. 接地との違い（最重要）</h3>
+  <table>
+    <thead><tr><th>観点</th><th>接地（アース）</th><th>等電位ボンディング</th></tr></thead>
+    <tbody>
+      <tr><td>目的</td><td><strong>大地への放電路</strong>を確保し対地電圧を下げる</td><td><strong>金属部どうしの電位差をなくす</strong>（接触電圧を消す）</td></tr>
+      <tr><td>接続先</td><td>機器 ⇔ <strong>大地（接地極）</strong></td><td>導電部 ⇔ <strong>導電部</strong>（最終的に主接地端子へ集約）</td></tr>
+      <tr><td>主な根拠</td><td>電技解釈 第17条（A/B/C/D種）</td><td>JIS C 60364-4-41／JIS A 4201／内線規程</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>セットで設計する</b>接地で「大地への基準点・放電路」をつくり、ボンディングで「その基準点に施設内の金属体を束ねて電位差を消す」。接地極 → 主接地端子(MET) → 各金属体への等電位ボンディング、という一本の系として考えます。</div>
+
+  <h3>3-2. 3つの種類</h3>
+  <h4>(1) 主等電位ボンディング（Main / 保護等電位ボンディング）</h4>
+  <p>建物・施設の<strong>引込部</strong>で、接地導体・主接地端子(MET)に、引き込む金属配管（水道・ガス等）・系統外導電部・構造体鉄筋・通信ケーブル金属遮へい等を、<strong>引込点にできる限り近接して</strong>集約接続する。根拠：JIS C 60364-4-41 <strong>411.3.1.2</strong>。 <span class="badge b-quasi">準事実</span></p>
+  <h4>(2) 補助（追加）等電位ボンディング（Supplementary）</h4>
+  <p>故障保護の<strong>追加</strong>として、浴室など<strong>水気の多い局所</strong>で、同時に触れうる露出導電部・系統外導電部・構造体主筋をボンディングし各機器の保護導体に接続。根拠：JIS C 60364-4-41 <strong>415.2</strong>。有効性の条件は <strong>交流 R ≦ 50V / I<sub>a</sub>、直流 R ≦ 120V / I<sub>a</sub></strong>（I<sub>a</sub>＝保護装置の動作電流）。 <span class="badge b-quasi">準事実</span></p>
+  <h4>(3) 雷保護等電位ボンディング（LEB：Lightning Equipotential Bonding）</h4>
+  <p>雷保護システム(LPS)の<strong>内部雷保護</strong>として、金属体・系統外導電部・電力/通信線を、<strong>直接 または SPD経由</strong>で等電位化し、雷電流による危険な火花放電を抑える。根拠：JIS A 4201:2003 <strong>1.2.8</strong>（定義）・<strong>3.1.2</strong>（ボンディング用バー）・<strong>3.1.3</strong>（引込口付近で実施）・<strong>3.1.4</strong>（充電線はSPD経由）。上位一般原則は <strong>JIS Z 9290-1:2014（IEC 62305-1整合）</strong>。 <span class="badge b-quasi">準事実</span></p>
+
+  <h3>3-3. 国内基準・条番号まとめ</h3>
+  <table>
+    <thead><tr><th>区分</th><th>規格／規程</th><th>該当条・節</th><th>確度</th></tr></thead>
+    <tbody>
+      <tr><td>感電保護（低圧）</td><td>JIS C 60364-4-41（最新:2022, IEC 60364-4-41整合）</td><td>411.3.1.2（主/保護）、415.2（補助, R≦50V/I<sub>a</sub>）、411.4/411.5（TN/TT）、導体はC 60364-5-54</td><td><span class="badge b-quasi">準事実</span><br><small>条文は2010版ミラーで確認。2022版の条番号微変は要確認</small></td></tr>
+      <tr><td>雷保護</td><td>JIS A 4201:2003（建築物等の雷保護）</td><td>1.2.8（定義）、3.1.2/3.1.3/3.1.4</td><td><span class="badge b-quasi">準事実</span></td></tr>
+      <tr><td>雷保護（上位）</td><td>JIS Z 9290-1:2014（IEC 62305-1整合）</td><td>内部雷保護の等電位ボンディング一般原則</td><td><span class="badge b-quasi">準事実</span></td></tr>
+      <tr><td>実務細則</td><td>内線規程 JEAC 8001-2022（第14版）</td><td>第1350節「接地」系（接地工事 1350-12 等）</td><td><span class="badge b-check">要確認</span><br><small>等電位ボンディングの厳密な項番号は原本照合が必要</small></td></tr>
+      <tr><td>省令解釈</td><td>電技解釈</td><td>—（等電位ボンディングの体系的直接規定は<strong>持たない</strong>。接地は第17条）</td><td><span class="badge b-quasi">準事実</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3>3-4. 水管理施設での実務的意義</h3>
+  <p>屋外・水際・金属構造の集積（ポンプ、金属配管、樋門/水門ゲート、フェンス、計装盤、テレメータ子局、避雷針）という環境では、雷害頻度が高く、地絡・サージ時の電位差リスクが大きい。 <span class="badge b-guess">推測（実務一般論）＋根拠規格は準事実</span></p>
+  <ul class="tight">
+    <li><strong>感電防止</strong>：屋外で人が同時に触れうる金属体（ゲート手摺・フェンス・盤筐体・配管）を等電位ボンディング。<strong>水際は人体抵抗が下がり危険度が高い</strong>ため、補助等電位ボンディング（415.2の思想）の意義が大きい。</li>
+    <li><strong>計装機器の保護</strong>：テレメータ・水位計・PLC等の弱電は電位差・サージに弱い。電源線・通信線・接地を<strong>SPD経由で一括ボンディング</strong>（A4201 3.1.4の思想）。10章のテレメータ標準仕様が「同軸避雷器を特記指定」とするのは、このSPD/ボンディング設計を現地条件で行う前提といえる。</li>
+    <li><strong>メッシュ接地＋等電位ボンディングバー(EBB)</strong>：大型施設では施設全体にメッシュ状の接地網を敷き、各盤・機器をEBBに集約して網に接続。施設内のどこでも接触電圧・歩幅電圧を均し、安全と機器保護を両立。<small>具体寸法・断面積は事業者標準/特記仕様による</small>。</li>
+  </ul>
+  <p class="src">出典：JIS C 60364-4-41（転載）<code>kikakurui.com/c60/C60364-4-41-2010-01.html</code>／JIS A 4201:2003（転載）<code>kikakurui.com/a4/A4201-2003-01.html</code>／JIS Z 9290-1（転載）<code>kikakurui.com/z9/Z9290-1-2014-01.html</code>／内線規程第14版 書誌 <code>store.denki.or.jp</code></p>
+  </div>
+</section>
+
+<!-- ============ 4. 避雷器・SPD ============ -->
+<section id="s4">
+  <h2>4. 避雷器・SPD（サージ防護） <a class="backtop" href="#top">▲先頭へ</a></h2>
+  <div class="card">
+  <div class="five">
+    <div class="step"><span class="lbl">これは何か</span>雷や開閉に伴う<strong>異常な過電圧（サージ）</strong>から設備を守る素子。高圧系統用を<strong>避雷器</strong>、低圧系統用を<strong>SPD</strong>（サージ防護デバイス）と呼び分ける。</div>
+    <div class="step"><span class="lbl">どういう状況で設置するか</span>避雷器は電技解釈で<strong>設置義務</strong>の箇所がある（下記）。SPDは雷害リスクの高い屋外設備（河川・ダム・ポンプ場・テレメータ）で、義務範囲を超えても実務標準として設ける。</div>
+    <div class="step"><span class="lbl">理由・目的</span>サージは機器の絶縁を一瞬で破壊し、弱電の計装機器を焼く。避雷器/SPDが<strong>過電圧を大地へ逃がし、機器にかかる電圧を抑える</strong>ことで、設備停止・波及を防ぐ。</div>
+    <div class="step"><span class="lbl">規格・数値の根拠</span>避雷器：<strong>電技解釈 第37条</strong>（避雷器等の施設）。SPD：<strong>JIS C 5381シリーズ</strong>（IEC 61643系整合）。 <span class="badge b-quasi">準事実</span></div>
+    <div class="step"><span class="lbl">注意点・つまずき</span>避雷器の接地は<strong>A種（10Ω）</strong>。SPDは故障時に安全に切り離す<strong>分離器（外付けヒューズ等）</strong>とセット。「避雷針（受雷）」と「避雷器/SPD（電路のサージ防護）」は役割が別物なので混同しない。</div>
+  </div>
+
+  <h3>4-1. 避雷器の設置義務箇所（電技解釈 第37条） <span class="badge b-quasi">準事実</span></h3>
+  <ol class="tight">
+    <li>発電所・変電所またはこれに準ずる場所の架空電線の<strong>引込口・引出口</strong>（需要場所の引込口を除く）</li>
+    <li>架空電線路に接続する配電用変圧器の<strong>高圧側・特別高圧側</strong></li>
+    <li>高圧架空電線路から受電する、<strong>受電電力 500kW 以上</strong>の需要場所の引込口</li>
+    <li>特別高圧架空電線路から受電する需要場所の引込口</li>
+  </ol>
+  <p>避雷器には <strong>A種接地工事</strong> を施す（第37条第3項相当）。 <span class="badge b-quasi">準事実</span></p>
+  <div class="note"><b>水管理設備への含意</b>屋外・架空引込で受電する設備（特に受電500kW以上の高圧需要場所）では避雷器が義務。雷害の多い屋外の河川/ダム/ポンプ場では、義務範囲を超えてもSPDを設けるのが実務標準。</div>
+
+  <h3>4-2. SPD（JIS C 5381シリーズ） <span class="badge b-quasi">準事実</span></h3>
+  <ul class="tight">
+    <li><strong>JIS C 5381-11</strong>：低圧配電システムに接続するSPDの要求性能・試験方法（IEC 61643-11対応）</li>
+    <li><strong>JIS C 5381-12</strong>：低圧電源システムのSPDの選定・適用基準（2021年版あり）</li>
+    <li>高圧系は「避雷器」、低圧系は「SPD」と区別。SPDが短絡モードで故障した際に安全に切り離す<strong>分離器</strong>の設置が規定/推奨。</li>
+    <li>通信・テレメータ機器向けの参考：CIAJ <strong>CES-0040-2</strong>「雷過電圧に対する通信機器の保護ガイドライン」（第2版2014）。</li>
+  </ul>
+  <p class="src">出典：電技解釈第37条（転載）<code>ameblo.jp/denken3taisaku-mac/entry-12785922303.html</code>／JIS C 5381 解説 <code>otowadenki.co.jp/regulation4/</code>, <code>jis.eomec.com/jisc5381122021/36</code>／<code>ciaj.or.jp/.../CES_0040_2.pdf</code></p>
+  </div>
+</section>
+
+<!-- ============ 5. 受変電 ============ -->
+<section id="s5">
+  <h2>5. 受変電・変圧器・キュービクル <a class="backtop" href="#top">▲先頭へ</a></h2>
+  <div class="card">
+  <div class="five">
+    <div class="step"><span class="lbl">これは何か</span><strong>キュービクル</strong>＝高圧受電設備一式（変圧器・遮断器・計器等）を金属箱に収めたもの。電力会社から受けた<strong>高圧（6.6kV等）を、施設で使う低圧（400V/200V/100V）へ変圧</strong>する心臓部。</div>
+    <div class="step"><span class="lbl">どういう状況で設置するか</span>施設の負荷が大きく<strong>高圧受電（原則50kW以上）</strong>になるとき。大型ポンプ場・浄水場などが該当。小規模なら低圧受電でキュービクル不要。</div>
+    <div class="step"><span class="lbl">理由・目的</span>高圧をそのまま末端機器に送れないので変圧が必要。一括して受電・変圧・保護することで、<strong>安全・効率・保守性</strong>を確保。</div>
+    <div class="step"><span class="lbl">規格・数値の根拠</span><strong>JIS C 4620:2023</strong>「キュービクル式高圧受電設備」（構造・性能・安全要件）。設置の離隔は<strong>消防法／火災予防条例</strong>。波及事故防止に<strong>区分開閉器(PAS/UGS)＋保護リレー(SOG)</strong>。 <span class="badge b-quasi">準事実</span>（保安距離の具体数値は<span class="badge b-check">要確認</span>）</div>
+    <div class="step"><span class="lbl">注意点・つまずき</span>キュービクルは<strong>建物・隣地境界からの保安（保有）距離</strong>が消防の火災予防条例で定まる＝<strong>自治体ごとに数値が違う</strong>ので、立地の条例を必ず確認。屋外設置の防水・換気・小動物侵入対策（9章）も忘れない。</div>
+  </div>
+  <div class="warn"><b>要確認</b>キュービクルの保安距離（建物・隣地からの離隔、屋外設置の保有距離等）の<strong>具体数値</strong>は、本資料では一次特定できていません。<strong>立地自治体の火災予防条例・消防同意要件、JIS C 4620:2023 の推奨</strong>で確定してください。 <span class="badge b-check">要確認</span></div>
+  <p class="src">出典：JIS C 4620:2023 書誌 <code>webdesk.jsa.or.jp/.../JIS+C+4620:2023</code>／旧版本文参考 <code>kikakurui.com/c4/C4620-2018-01.html</code></p>
+  </div>
+</section>
+
+<!-- ============ 6. UPS・発電機 ============ -->
+<section id="s6">
+  <h2>6. UPS・非常用発電機 <a class="backtop" href="#top">▲先頭へ</a></h2>
+  <div class="card">
+  <div class="five">
+    <div class="step"><span class="lbl">これは何か</span><strong>UPS</strong>＝無停電電源装置（蓄電池で瞬断・短時間停電をカバー）。<strong>非常用発電機</strong>＝停電が長引くとき自前で発電する装置。</div>
+    <div class="step"><span class="lbl">どういう状況で設置するか</span>停電しても<strong>監視・テレメータ・制御を止められない</strong>とき。水位監視や水門制御は停電中こそ重要（出水時に停電が重なる等）なので、予備電源を確保する。</div>
+    <div class="step"><span class="lbl">理由・目的</span>停電時の<strong>監視継続・データ欠測防止・安全な機器停止</strong>。UPSは瞬断対策＋発電機起動までの“つなぎ”、発電機は長時間停電への備え。</div>
+    <div class="step"><span class="lbl">規格・数値の根拠</span>テレメータ子局は<strong>直流給電が基本で商用＋蓄電池構成</strong>が前提（10章, 国電通仕第54号で一次確認）。消防用設備の<strong>非常電源</strong>（非常電源専用受電/自家発電/蓄電池/燃料電池の区分・容量・連続運転時間）は消防法令で規定。 <span class="badge b-quasi">準事実</span>（水管理設備固有の補償時間は<span class="badge b-check">要確認</span>）</div>
+    <div class="step"><span class="lbl">注意点・つまずき</span>「何時間停電を補償するか（バックアップ時間）」は<strong>一般基準で一律に決まらず、事業者の標準仕様・特記仕様で指定</strong>されることが多い。容量設計（負荷×時間）と、蓄電池の劣化・更新計画をセットで考える。</div>
+  </div>
+  <div class="warn"><b>要確認</b>水管理設備そのものの「監視継続のための非常電源容量・補償時間」を直接定める一般基準は本資料では一次特定できていません。実務では各事業者の標準仕様（停電補償○時間）＋消防法の非常電源区分を組み合わせます。消防の非常電源技術基準（例：東京消防庁の技術基準）を参照のうえ確定してください。 <span class="badge b-check">要確認</span></div>
+  </div>
+</section>
+
+<!-- ============ 7. 配線 ============ -->
+<section id="s7" class="pagebreak">
+  <h2>7. 分電盤・動力盤・配線（ケーブル種別） <a class="backtop" href="#top">▲先頭へ</a></h2>
+  <div class="card">
+  <div class="five">
+    <div class="step"><span class="lbl">これは何か</span><strong>分電盤</strong>＝電気を回路ごとに分けてブレーカで保護する盤。<strong>動力配電盤</strong>＝ポンプ等の動力（三相）を制御・保護する盤。<strong>ケーブル</strong>＝それらを結ぶ電線で、用途別に種別がある。</div>
+    <div class="step"><span class="lbl">どういう状況で何を選ぶか</span>電力（動力）はCV/CVT、制御信号はCVV、地中埋設はFEP管路、といった<strong>用途で使い分け</strong>る（下表）。</div>
+    <div class="step"><span class="lbl">理由・目的</span>用途に合わない電線を使うと、<strong>許容電流不足での発熱・電圧降下・ノイズ・絶縁劣化</strong>を招く。種別の選定は安全と機能の両方に直結。</div>
+    <div class="step"><span class="lbl">規格・数値の根拠</span>許容電流は<strong>電技解釈 第146条</strong>＋内線規程の許容電流表。電圧降下は内線規程で<strong>原則2%以下</strong>（変圧器供給時は幹線3%まで）。地中管路は<strong>JIS C 3653</strong>系。 <span class="badge b-quasi">準事実</span></div>
+    <div class="step"><span class="lbl">注意点・つまずき</span>電圧降下の<strong>こう長別の緩和表（総合4%等）</strong>は二次情報で食い違いがあり、内線規程原本で条番号ごと確認すること <span class="badge b-check">要確認</span>。屋外/地中は防水・機械的保護（FEP）と離隔も併せて設計。</div>
+  </div>
+  <table>
+    <caption>表7-1. 主なケーブル/管路の種別と用途</caption>
+    <thead><tr><th>種別</th><th>正式名・意味</th><th>主用途</th><th>選定理由</th></tr></thead>
+    <tbody>
+      <tr><td class="num">CV</td><td>架橋ポリエチレン絶縁ビニルシースケーブル</td><td>電力用（幹線、盤→大型機器の電源）</td><td>架橋PEで許容温度が高く許容電流大。低圧～高圧の電力配線の標準</td></tr>
+      <tr><td class="num">CVT</td><td>単心CV3本を撚り合わせたトリプレックス形</td><td>低圧～高圧の送配電・幹線</td><td>放熱が良く許容電流が大きい。多条数の幹線に有利</td></tr>
+      <tr><td class="num">CVV</td><td>制御用ビニル絶縁ビニルシースケーブル</td><td>制御回路（制御信号）</td><td>制御信号用。動力線（大電流）には不適</td></tr>
+      <tr><td class="num">IV</td><td>屋内配線用ビニル絶縁電線</td><td>電線管内の一般屋内配線</td><td>単線/より線の基本電線</td></tr>
+      <tr><td class="num">FEP</td><td>波付硬質ポリエチレン管（管路式）</td><td>ケーブル地中埋設の保護管</td><td>圧縮強度が高く地中埋設向け。太径管路の基本（細径はCD/PF管）</td></tr>
+    </tbody>
+  </table>
+  <p class="src">出典：電線メーカー技術資料 <code>hashimoto-kosan.jp/denryu/cv/</code> ほか／電圧降下解説 <code>denko-land.com/search/tec-voltage-drop.html</code>／<code>eei.or.jp/.../magazine_vol33.pdf</code></p>
+  </div>
+</section>
+
+<!-- ============ 8. 引込柱 ============ -->
+<section id="s8">
+  <h2>8. 引込柱・引込開閉器箱・責任分界点 <a class="backtop" href="#top">▲先頭へ</a></h2>
+  <div class="card">
+  <div class="five">
+    <div class="step"><span class="lbl">これは何か</span><strong>責任分界点</strong>＝電力会社の配電線と自分の設備の<strong>境界（保守責任の分かれ目）</strong>。架空引込では<strong>PAS</strong>、地中引込では<strong>UGS</strong>がその目印かつ開閉器になる。</div>
+    <div class="step"><span class="lbl">どういう状況で設置するか</span>高圧受電する需要場所の<strong>受電点</strong>に区分開閉器(PAS/UGS)を設ける。架空か地中かで PAS/UGS を選ぶ。</div>
+    <div class="step"><span class="lbl">理由・目的</span>需要家側で事故（地絡・短絡）が起きたとき、<strong>電力会社の系統へ波及（停電を広げる）させない</strong>ために、自分側で先に遮断する。境界を明確化して責任範囲も切り分ける。</div>
+    <div class="step"><span class="lbl">規格・数値の根拠</span>PAS=高圧気中負荷開閉器（架空用）、UGS=地中線用。現在は<strong>SOG制御装置</strong>（地絡・短絡を検出して需要家側で先に遮断）とセットが標準。法的根拠は電気事業者の供給約款・保安規程・電技解釈の高圧受電関連に分散。 <span class="badge b-quasi">準事実</span>（条番号は<span class="badge b-check">要確認</span>）</div>
+    <div class="step"><span class="lbl">注意点・つまずき</span>「分界点より電力会社側／自分側」で<strong>保守責任・施工範囲が変わる</strong>。図面では分界点の位置とPAS/UGSの種別（架空/地中）を取り違えないこと。</div>
+  </div>
+  <p class="src">出典：<code>electrical-engineering.koden-kk.co.jp/.../responsibility-boundary-high-voltage/</code>, <code>.../pas-role-high-voltage/</code></p>
+  </div>
+</section>
+
+<!-- ============ 9. 屋外IP ============ -->
+<section id="s9">
+  <h2>9. 屋外設置の防水・防虫（IP等級） <a class="backtop" href="#top">▲先頭へ</a></h2>
+  <div class="card">
+  <div class="five">
+    <div class="step"><span class="lbl">これは何か</span>屋外盤・機器が<strong>水・粉塵・小動物の侵入</strong>にどれだけ耐えるかの等級＝<strong>IPコード</strong>（例 IP54）。</div>
+    <div class="step"><span class="lbl">どういう状況で効くか</span>河川敷・ポンプ場・樋門など<strong>屋外/半屋外</strong>に盤や計装を置くとき。雨・飛沫・砂塵・虫・結露への耐性を仕様で指定する。</div>
+    <div class="step"><span class="lbl">理由・目的</span>水・塵・虫の侵入は<strong>絶縁低下・短絡・接点不良・基板故障</strong>の直接原因。等級で必要な防護を担保し、屋外でも長期に機能させる。</div>
+    <div class="step"><span class="lbl">規格・数値の根拠</span><strong>JIS C 0920</strong>「外郭による保護等級（IPコード）」（IEC 60529整合）。「IP＋第1数字(防塵0–6)＋第2数字(防水0–9/9K)」。 <span class="badge b-quasi">準事実</span></div>
+    <div class="step"><span class="lbl">注意点・つまずき</span>屋外盤は概ね<strong>IP44〜54以上</strong>を要求するのが実務だが、これはJISが一律に定める数値ではなく<strong>事業者標準/特記仕様による</strong> <span class="badge b-guess">推測</span>。<strong>防虫網・ヒーター(結露/凍結対策)・直射日光対策</strong>はIP等級と別に明記が必要。</div>
+  </div>
+  <table>
+    <caption>表9-1. IPコードの読み方（JIS C 0920 / IEC 60529）</caption>
+    <thead><tr><th>位置</th><th>数字</th><th>意味（抜粋）</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="3">第1数字<br>（防塵）</td><td class="num">4</td><td>直径1.0mm以上の固形物の侵入保護</td></tr>
+      <tr><td class="num">5</td><td>防塵形（粉塵が機能を阻害しない）</td></tr>
+      <tr><td class="num">6</td><td>耐塵形（粉塵の侵入なし）</td></tr>
+      <tr><td rowspan="4">第2数字<br>（防水）</td><td class="num">4</td><td>飛沫（splashing）に対する保護</td></tr>
+      <tr><td class="num">5</td><td>噴流に対する保護</td></tr>
+      <tr><td class="num">6</td><td>暴噴流に対する保護</td></tr>
+      <tr><td class="num">7</td><td>一時的な水没に対する保護</td></tr>
+    </tbody>
+  </table>
+  <p class="src">出典：JIS C 0920 本文（転載）<code>kikakurui.com/c0/C0920-2003-01.html</code>／IP試験解説 <code>jqa.jp/.../pamph_ip_202312.pdf</code>／<code>nito.co.jp/ref/ipcode.html</code></p>
+  </div>
+</section>
+
+<!-- ============ 10. テレメータ ============ -->
+<section id="s10">
+  <h2>10. テレメータ・水位計（電源・接地・配線） <a class="backtop" href="#top">▲先頭へ</a></h2>
+  <div class="card">
+  <p>水管理特有の機器を「電気的な観点」から見ます。ここは<strong>国土交通省「テレメータ装置（自律型）標準仕様書 国電通仕第54号（平成23年7月1日制定）」を一次資料として確認</strong>できた部分があります。 <span class="badge b-fact">事実</span></p>
+  <div class="five">
+    <div class="step"><span class="lbl">これは何か</span><strong>テレメータ(TM/TC)子局</strong>＝雨量・水位・水質等を計測し、遠隔の監視局へ自動伝送する装置。<strong>水位計</strong>＝水位を測るセンサ（フロート式・圧力式・電波式等）。</div>
+    <div class="step"><span class="lbl">どういう状況で設置するか</span>河川・ダム・道路・農業用水などの<strong>遠隔監視点</strong>。屋外/半屋外の観測局に設置し、商用電源＋予備電源で動かす。</div>
+    <div class="step"><span class="lbl">理由・目的</span>無人地点のデータを<strong>欠測なく集約</strong>し、出水・渇水・水質異常を早期に把握する。停電・落雷でも監視を継続できることが重要。</div>
+    <div class="step"><span class="lbl">規格・数値の根拠（一次確認）</span>下記10-1。電源・環境条件・避雷の扱いを標準仕様書本文で確認。上位は国交省「電気通信施設設計要領・基準」、河川は「河川砂防技術基準 調査編」。農業用水は農水省「土地改良事業計画設計基準」。</div>
+    <div class="step"><span class="lbl">注意点・つまずき</span>標準仕様書は<strong>同軸避雷器を「仕様書外＝特記仕様書で指定」</strong>としている。つまり<strong>避雷・SPD・接地は現地の雷害リスクに応じて特記で設計</strong>する前提（4章・3章と連動）。接地種別の明示箇所は本資料では特定できておらず、筐体接地は電技解釈第17条（低圧→D種）と施設の接地計画に従うのが一般 <span class="badge b-check">要確認</span>。</div>
+  </div>
+
+  <h3>10-1. テレメータ子局の電源・環境（国電通仕第54号 本文より） <span class="badge b-fact">事実</span></h3>
+  <ul class="tight">
+    <li><strong>電源</strong>：DC12V（マイナス接地, 保証 10.8〜14.5V）／DC24V（プラス接地, 21.6〜26.4V）／DC48V（プラス接地, 43.0〜53.0V）／AC100V（単相±10%）。リップル1%以下、雑音電圧5mV以下。<br>→ 子局は<strong>直流給電が基本</strong>で、商用(AC100V)＋直流電源装置（整流＋蓄電池）構成が前提＝<strong>蓄電池で停電補償</strong>（補償時間は特記指定＝個別設計）。</li>
+    <li><strong>環境条件</strong>：観測局装置 −10〜+40℃・湿度95%以下／監視局装置 0〜+40℃・80%以下／中継局 −10〜+40℃・90%以下（防湿構造なら95%以下）。→ 屋外/半屋外の温湿度耐性を想定。</li>
+    <li><strong>避雷</strong>：構成図上、同軸避雷器は「本仕様書外機器（特記仕様書指定）」として明示。</li>
+  </ul>
+  <div class="note"><b>電源の「マイナス接地/プラス接地」と、機器の保安接地は別の話</b>仕様書がいう「マイナス接地/プラス接地」は<strong>直流電源の基準極性</strong>の話で、感電防止のための<strong>筐体のD種接地</strong>とは別レイヤー。初心者が混同しやすいので分けて理解する。</div>
+  <p class="src">出典（一次）：国交省 国電通仕第54号 <code>mlit.go.jp/tec/it/denki/kikisiyou/kokudenntsushi54.pdf</code>／上位 <code>mlit.go.jp/tec/it/denki/gijyutukijyun.html</code>／河川砂防技術基準 調査編 <code>mlit.go.jp/river/.../chousa/pdf/02.pdf</code>／農水 設計基準ポンプ場 <code>maff.go.jp/j/nousin/pompjyo/ponnpu.html</code></p>
+  </div>
+</section>
+
+<!-- ============ 付録A 用語集 ============ -->
+<section id="glossary" class="pagebreak">
+  <h2>付録A. 初心者用語集 <a class="backtop" href="#top">▲先頭へ</a></h2>
+  <div class="card">
+  <table>
+    <thead><tr><th>用語</th><th>意味</th></tr></thead>
+    <tbody>
+      <tr><td>地絡（ちらく）／漏電</td><td>絶縁が劣化し、本来流れてはいけない電流が大地（や金属外箱）へ漏れること。感電・火災の原因。</td></tr>
+      <tr><td>対地電圧／接触電圧</td><td>対地電圧＝ある点と大地の間の電圧。接触電圧＝人が触れたときに人体にかかる電圧。これを小さく保つのが安全設計の核。</td></tr>
+      <tr><td>接地抵抗</td><td>接地極と大地の間の抵抗。小さいほど電流が大地へ流れやすく、対地電圧が下がる。土壌・季節で変動する。</td></tr>
+      <tr><td>1線地絡電流 I<sub>g</sub></td><td>高圧電路で1本が地絡したときに流れる電流。B種接地抵抗値の計算に使う。</td></tr>
+      <tr><td>サージ</td><td>雷や開閉で発生する瞬間的な異常高電圧。避雷器/SPDで逃がす。</td></tr>
+      <tr><td>SPD</td><td>Surge Protective Device＝サージ防護デバイス。低圧系の過電圧を逃がす素子。</td></tr>
+      <tr><td>等電位ボンディング</td><td>金属部どうしを接続して電位差をなくすこと。接地（大地への放電路）とは役割が別。</td></tr>
+      <tr><td>主接地端子(MET)</td><td>施設内の接地・ボンディングを集約する基準端子。</td></tr>
+      <tr><td>キュービクル</td><td>高圧受電設備一式を金属箱に収めたもの。高圧→低圧へ変圧する。</td></tr>
+      <tr><td>PAS / UGS</td><td>受電点の区分開閉器。架空引込=PAS、地中引込=UGS。波及事故を防ぐ。</td></tr>
+      <tr><td>SOG</td><td>地絡(G)・過電流(O)を検出してPAS/UGSを動作させる制御装置。</td></tr>
+      <tr><td>責任分界点</td><td>電力会社と需要家の保守責任の境界。</td></tr>
+      <tr><td>CV / CVT / CVV / IV / FEP</td><td>電力ケーブル(CV/CVT)、制御ケーブル(CVV)、屋内電線(IV)、地中保護管(FEP)。</td></tr>
+      <tr><td>IPコード</td><td>外郭の防塵・防水等級（例 IP54）。JIS C 0920 / IEC 60529。</td></tr>
+      <tr><td>電技 / 電技解釈</td><td>電技＝電気設備に関する技術基準を定める省令。電技解釈＝それを具体化した解釈（数値・方法を示す）。</td></tr>
+      <tr><td>内線規程(JEAC 8001)</td><td>日本電気協会の民間規程。電技解釈を補完し、接地・許容電流・電圧降下等を実務細則化。</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ============ 付録B 出典 ============ -->
+<section id="sources">
+  <h2>付録B. 出典一覧 <a class="backtop" href="#top">▲先頭へ</a></h2>
+  <div class="card">
+  <h3>一次資料（本資料で直接確認 ＝ 事実）</h3>
+  <ul class="tight">
+    <li>国土交通省「テレメータ装置（自律型）標準仕様書 国電通仕第54号」平成23年7月1日制定 ― <code>mlit.go.jp/tec/it/denki/kikisiyou/kokudenntsushi54.pdf</code></li>
+    <li>国土交通省「電気通信施設設計要領・基準」ページ ― <code>mlit.go.jp/tec/it/denki/gijyutukijyun.html</code></li>
+    <li>国土交通省「河川砂防技術基準 調査編（平成26年4月）」水文・水理観測 ― <code>mlit.go.jp/river/shishin_guideline/gijutsu/gijutsukijunn/chousa/pdf/02.pdf</code></li>
+    <li>農林水産省「土地改良事業計画設計基準 設計『ポンプ場』」 ― <code>maff.go.jp/j/nousin/pompjyo/ponnpu.html</code></li>
+  </ul>
+  <h3>規格・規程（書誌は事実／条文は転載ミラーで確認＝準事実）</h3>
+  <ul class="tight">
+    <li>電技解釈 第17条（接地）・第37条（避雷器）― 一次 <code>meti.go.jp/.../dengikaishaku.pdf</code>（未取得）／二次転載 <code>sankosha.co.jp</code>, <code>ameblo.jp/denken3taisaku-mac</code></li>
+    <li>内線規程 JEAC 8001-2022（第14版）― <code>store.denki.or.jp</code>, <code>ohmsha.co.jp/book/9784889483734/</code></li>
+    <li>JIS C 60364-4-41（感電保護）― 書誌 <code>webdesk.jsa.or.jp/.../JIS+C+60364-4-41:2022</code>／転載 <code>kikakurui.com/c60/C60364-4-41-2010-01.html</code></li>
+    <li>JIS A 4201:2003（建築物等の雷保護）― 転載 <code>kikakurui.com/a4/A4201-2003-01.html</code></li>
+    <li>JIS Z 9290-1:2014（雷保護 一般原則, IEC 62305-1）― 転載 <code>kikakurui.com/z9/Z9290-1-2014-01.html</code></li>
+    <li>JIS C 5381シリーズ（SPD, IEC 61643）― <code>otowadenki.co.jp/regulation4/</code>, <code>jis.eomec.com/jisc5381122021/36</code></li>
+    <li>JIS C 4620:2023（キュービクル）― <code>webdesk.jsa.or.jp/.../JIS+C+4620:2023</code></li>
+    <li>JIS C 0920（IPコード, IEC 60529）― 転載 <code>kikakurui.com/c0/C0920-2003-01.html</code>／<code>jqa.jp</code></li>
+    <li>CIAJ CES-0040-2「雷過電圧に対する通信機器の保護ガイドライン」第2版2014 ― <code>ciaj.or.jp/.../CES_0040_2.pdf</code></li>
+  </ul>
+  <p><small>※ kikakurui.com 等は JIS 本文の転載ミラーであり、正本ではありません。設計確定時は JSA 正本（最新版）で条番号・数値を照合してください。</small></p>
+  </div>
+</section>
+
+<!-- ============ 付録C 要確認 ============ -->
+<section id="todo">
+  <h2>付録C. 要確認・未確定リスト（設計に使う前に潰すこと） <a class="backtop" href="#top">▲先頭へ</a></h2>
+  <div class="card">
+  <p>本資料で<strong>断定を避けた／裏取りが残った</strong>項目です。実務に使う際は、ここを原典で確定してください。</p>
+  <table>
+    <thead><tr><th>#</th><th>項目</th><th>確認先（推奨）</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>電技解釈 第17条・第37条の<strong>一次原本逐語照合</strong>（本資料は二次一致＝準事実止まり）</td><td>METI 公式PDF（dengikaishaku.pdf 最新版）</td></tr>
+      <tr><td>2</td><td><strong>B種接地導体の太さ</strong>（2.6mm説／4mm・2.46kN説の併存）</td><td>電技解釈 17-1表（原本）</td></tr>
+      <tr><td>3</td><td>内線規程の<strong>電圧降下の緩和表（こう長別 2/5/6%・総合4%）と条番号</strong>、C種電線の電流別サイズの出典区分</td><td>内線規程 JEAC 8001-2022 原本</td></tr>
+      <tr><td>4</td><td>内線規程の<strong>等電位ボンディングの正確な項番号</strong>（1350節系まで特定）</td><td>内線規程 JEAC 8001-2022 原本</td></tr>
+      <tr><td>5</td><td>JIS最新版での<strong>条番号微変</strong>（C60364-4-41は2010版ミラーで確認, A4201は2003版）</td><td>JSA 正本（C60364-4-41:2022 ほか）</td></tr>
+      <tr><td>6</td><td>キュービクルの<strong>保安距離（消防法・火災予防条例の具体数値）</strong></td><td>立地自治体の火災予防条例・消防同意</td></tr>
+      <tr><td>7</td><td><strong>UPS・非常用発電機の容量・停電補償時間</strong>を定める基準</td><td>消防法 非常電源技術基準＋事業者標準仕様</td></tr>
+      <tr><td>8</td><td>D種100Ωの安全根拠を裏付ける<strong>電撃許容特性（IEC 60479系 等）</strong></td><td>IEC 60479-1 / 関連JIS</td></tr>
+      <tr><td>9</td><td>テレメータ標準仕様書の<strong>接地工事種別・接地抵抗値の明示箇所</strong></td><td>国電通仕第54号 該当章の精読＋施設接地計画</td></tr>
+      <tr><td>10</td><td>農水省「電気通信施設標準設計」という<strong>単独名称</strong>の標準の有無（設計基準『ポンプ場』に内包の可能性）</td><td>農水省／農業農村工学会 設計基準</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<hr class="soft">
+<p style="text-align:center; color:var(--sub); font-size:13px;">
+  ETERNAL ｜ 水管理施設 実施設計（電気・接地分野）根拠ガイド ｜ 版 2026-06-15<br>
+  <small>学習・参照用ドラフト。条文・数値は最終的に原典（最新版）と所轄で確認のこと。</small>
+</p>
+
+</div>
+</body>
+</html>
