@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>水管理 電気設計｜省庁別指針の使い分けガイド（経産省・国交省・農水省）― 初心者向け</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --panel:#ffffff; --ink:#1d2733; --sub:#5b6776;
+    --line:#e2e6eb; --accent:#1f6feb; --accent-d:#0b4fb8;
+    --fact:#1a7f43; --factbg:#e7f5ec;
+    --quasi:#1f6feb; --quasibg:#e8f1fd;
+    --guess:#9a6a00; --guessbg:#fbf2dd;
+    --check:#b3261e; --checkbg:#fbe9e7;
+    --note:#6b4fbb; --notebg:#efeafb;
+    --meti:#0b6e4f; --metibg:#e4f4ee;
+    --mlit:#1f5fae; --mlitbg:#e7f0fb;
+    --maff:#a6601a; --maffbg:#f8efe2;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Yu Gothic","Hiragino Kaku Gothic ProN","Meiryo",system-ui,sans-serif;
+    line-height:1.8; font-size:16px;
+  }
+  .wrap{max-width:980px; margin:0 auto; padding:0 20px 80px;}
+
+  header.hero{
+    background:linear-gradient(135deg,#0b3a73 0%,#1f6feb 100%);
+    color:#fff; padding:42px 20px 36px; margin-bottom:28px;
+  }
+  header.hero .inner{max-width:980px; margin:0 auto;}
+  header.hero h1{font-size:25px; margin:0 0 8px; line-height:1.4;}
+  header.hero p{margin:4px 0; color:#dce8fb; font-size:14.5px;}
+  header.hero .tag{
+    display:inline-block; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.35);
+    border-radius:999px; padding:2px 12px; font-size:12.5px; margin-top:10px;
+  }
+  .series{
+    display:inline-block; background:#fff3; border:1px solid #ffffff66; color:#fff;
+    border-radius:8px; padding:6px 12px; font-size:13px; margin-top:12px;
+  }
+  .series a{color:#fff; text-decoration:underline;}
+
+  h2{
+    font-size:21px; margin:46px 0 14px; padding:10px 0 10px 14px;
+    border-left:6px solid var(--accent); background:#eef3fb;
+    border-radius:0 8px 8px 0; scroll-margin-top:16px;
+  }
+  h3{font-size:17px; margin:26px 0 10px; color:var(--accent-d); border-bottom:2px dotted var(--line); padding-bottom:5px;}
+  h4{font-size:15px; margin:18px 0 6px;}
+  p{margin:8px 0;}
+  a{color:var(--accent-d);}
+  small{color:var(--sub);}
+
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:20px 22px; margin:16px 0; box-shadow:0 1px 2px rgba(20,40,70,.04);}
+
+  .badge{display:inline-block; font-size:11.5px; font-weight:700; padding:1px 8px; border-radius:6px; vertical-align:middle; white-space:nowrap; line-height:1.7;}
+  .b-fact{color:var(--fact); background:var(--factbg); border:1px solid #bfe3cc;}
+  .b-quasi{color:var(--quasi); background:var(--quasibg); border:1px solid #c4ddfa;}
+  .b-guess{color:var(--guess); background:var(--guessbg); border:1px solid #ecd9a3;}
+  .b-check{color:var(--check); background:var(--checkbg); border:1px solid #f3c4bf;}
+
+  /* ministry chips */
+  .m-chip{display:inline-block; font-weight:700; font-size:12.5px; padding:2px 10px; border-radius:6px;}
+  .m-meti{color:var(--meti); background:var(--metibg); border:1px solid #b6e0cf;}
+  .m-mlit{color:var(--mlit); background:var(--mlitbg); border:1px solid #c3d9f3;}
+  .m-maff{color:var(--maff); background:var(--maffbg); border:1px solid #e6cba3;}
+
+  .legend{display:flex; flex-wrap:wrap; gap:10px; margin:10px 0;}
+  .legend div{flex:1 1 210px; background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-size:13px;}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.5px; background:#fff;}
+  caption{caption-side:top; text-align:left; font-weight:700; color:var(--sub); padding:4px 0; font-size:13px;}
+  th,td{border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top;}
+  thead th{background:#eef3fb; color:var(--accent-d);}
+  tbody tr:nth-child(even){background:#fafbfc;}
+  .num{font-variant-numeric:tabular-nums; white-space:nowrap;}
+
+  .note,.warn,.why{border-radius:10px; padding:12px 14px; margin:12px 0; font-size:14px;}
+  .note{background:var(--notebg); border:1px solid #d6caf0;}
+  .why{background:var(--factbg); border:1px solid #bfe3cc;}
+  .warn{background:var(--checkbg); border:1px solid #f3c4bf;}
+  .note b,.warn b,.why b{display:inline-block; margin-bottom:2px;}
+
+  .term{border-bottom:1.5px dotted var(--accent); cursor:help;}
+
+  nav.toc{background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px 22px; margin:6px 0 10px;}
+  nav.toc h2{all:unset; font-size:17px; font-weight:700; color:var(--accent-d); display:block; margin-bottom:8px;}
+  nav.toc ol{margin:6px 0 0; padding-left:22px; columns:2; column-gap:30px;}
+  nav.toc li{margin:5px 0; break-inside:avoid;}
+  nav.toc a{text-decoration:none;}
+  nav.toc a:hover{text-decoration:underline;}
+
+  .backtop{font-size:12px; float:right; color:var(--sub); text-decoration:none;}
+  .backtop:hover{color:var(--accent);}
+
+  ul.tight{margin:6px 0; padding-left:22px;}
+  ul.tight li{margin:4px 0;}
+
+  .src{font-size:12px; color:var(--sub); margin-top:6px;}
+  .src code{background:#f0f2f5; padding:1px 5px; border-radius:4px; font-size:11.5px; word-break:break-all;}
+
+  /* layered diagram */
+  .stack{margin:16px 0;}
+  .layer{border-radius:10px; padding:12px 16px; margin:7px 0; border:1px solid; position:relative;}
+  .layer .ltag{font-size:11.5px; font-weight:700; opacity:.85; display:block; margin-bottom:2px;}
+  .layer.base1{background:#e4f4ee; border-color:#9fd6c0;}
+  .layer.base2{background:#e7f5ec; border-color:#bfe3cc;}
+  .layer.base3{background:#fbf2dd; border-color:#ecd9a3;}
+  .layer.base4{background:#efeafb; border-color:#d6caf0;}
+  .layer.top{background:#e7f0fb; border-color:#c3d9f3;}
+  .stack .arrow{text-align:center; color:var(--sub); font-size:13px; margin:2px 0;}
+  .foundation-label{font-weight:700; color:var(--meti); font-size:13px; margin:4px 0 2px;}
+  .top-label{font-weight:700; color:var(--mlit); font-size:13px; margin:10px 0 2px;}
+
+  /* two-axis grid */
+  .axis{display:grid; grid-template-columns:1.1fr 1fr 1fr; gap:0; margin:16px 0; border:1px solid var(--line); border-radius:10px; overflow:hidden;}
+  .axis>div{padding:12px 14px; border:0.5px solid var(--line); font-size:13.5px;}
+  .axis .hd{background:#eef3fb; font-weight:700; color:var(--accent-d);}
+  .axis .horiz{background:var(--metibg); font-weight:700; color:var(--meti);}
+
+  hr.soft{border:none; border-top:1px solid var(--line); margin:30px 0;}
+
+  @media print{
+    body{background:#fff; font-size:11.5pt; line-height:1.6;}
+    .wrap{max-width:none; padding:0;}
+    header.hero{background:#0b3a73 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    .card,table,.note,.warn,.why,.layer,.axis{break-inside:avoid;}
+    h2{break-after:avoid; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    h3,h4{break-after:avoid;}
+    .backtop{display:none;}
+    a{color:var(--ink); text-decoration:none;}
+    .badge,thead th,.m-chip,.layer,.axis .hd,.axis .horiz{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    .pagebreak{break-before:page;}
+  }
+  @media (max-width:640px){
+    nav.toc ol{columns:1;}
+    header.hero h1{font-size:20px;}
+    .axis{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<a id="top"></a>
+<header class="hero">
+  <div class="inner">
+    <h1>水管理 電気設計｜<br>「省庁ごとに指針が違う」問題の使い分けガイド</h1>
+    <p>経済産業省・国土交通省・農林水産省 ― なぜ分かれているのか、どれをいつ見るのか</p>
+    <p>作成：ETERNAL（企画レノ調査 → 統括ルーファウス編集）／ 版：2026-06-15</p>
+    <span class="tag">学習・参照用ドラフト ｜ 基準は版・改訂で変わる。要確認印は断定しない</span>
+    <div class="series">📚 シリーズ姉妹編 ｜ 個別仕様の根拠（接地・避雷器・配線など）は前編
+      <a href="水管理_電気接地_根拠ガイド.html">「電気・接地分野 根拠ガイド」</a> を参照。本編はその“地図”にあたります。</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- はじめに -->
+<section class="card" id="intro">
+  <h2 style="margin-top:0">はじめに ― なぜ「混乱する」のか</h2>
+  <p>水管理施設の電気設計を学び始めると、<strong>「電気の基準が経産省・国交省・農水省にバラバラにあって、どれを見ればいいのか分からない」</strong>という壁にぶつかります。これは多くの初心者が同じところでつまずきます。</p>
+  <p>結論を先に言うと、<strong>バラバラなのは矛盾ではなく「役割分担」</strong>です。本資料は、その役割分担の構造（＝なぜ分かれているか）と、<strong>水管理の実務でどの場面にどの指針を当てるか</strong>を、出典付きで腑に落ちる形に整理します。</p>
+
+  <h3>確度バッジの読み方</h3>
+  <div class="legend">
+    <div><span class="badge b-fact">事実</span> 一次資料（e-Gov法令本文・官公庁go.jp公式）で直接確認。</div>
+    <div><span class="badge b-quasi">準事実</span> 一次本文は未取得だが、複数の独立情報＋公式記述が一致。実務上ほぼ確実。</div>
+    <div><span class="badge b-guess">推測</span> 一般論・実務慣行ベース。裏取りは不十分。</div>
+    <div><span class="badge b-check">要確認</span> 食い違い・時点依存で原本照合が必要。設計に使う前に確認。</div>
+  </div>
+  <div class="warn"><b>免責</b>省庁の基準・法令は版・改訂・組織再編で変わります（電技解釈は頻繁に改正、上水道所管も2024年に移管）。本資料は学習用ドラフトです。<strong>条文番号・基準名・所管・版は原典（最新）と所轄で最終確認</strong>してください。<span class="badge b-check">要確認</span> 印は断定していません。</div>
+</section>
+
+<!-- 目次 -->
+<nav class="toc" id="toc">
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#s0">0. 30秒で分かる全体像（二層構造）</a></li>
+    <li><a href="#s1">1. なぜ分かれているのか（所管の根っこ）</a></li>
+    <li><a href="#s1a">　1-1. 経産省 ＝ 電気保安の土台</a></li>
+    <li><a href="#s1b">　1-2. 国交省 ＝ 公共土木・電気通信施設の仕様</a></li>
+    <li><a href="#s1c">　1-3. 農水省 ＝ 農業水利施設の設計基準</a></li>
+    <li><a href="#s2">2. 三者の関係性（階層モデル図解）</a></li>
+    <li><a href="#s3">3. 使い分け早見表（場面→参照先）</a></li>
+    <li><a href="#s4">4.【最重要】水管理実施設計での当てはめ</a></li>
+    <li><a href="#s4a">　4-1. 業務別「この作業はこの基準」対応表</a></li>
+    <li><a href="#s4b">　4-2. 所管の分岐（河川／農業／上下水道）</a></li>
+    <li><a href="#glossary">付録A. 用語集</a></li>
+    <li><a href="#sources">付録B. 出典一覧</a></li>
+    <li><a href="#todo">付録C. 要確認リスト</a></li>
+  </ol>
+</nav>
+
+<!-- 0. 全体像 -->
+<section id="s0">
+  <h2>0. 30秒で分かる全体像 ― 「安全は経産省、作り方は所管省庁」 <a class="backtop" href="#top">▲先頭へ</a></h2>
+  <div class="card">
+  <p>覚えることはこれだけです。電気設計の指針は、<strong>目的の違う2つの層</strong>に分かれています。</p>
+  <div class="axis">
+    <div class="hd">2つの問い</div>
+    <div class="hd">担当</div>
+    <div class="hd">決めるもの・性格</div>
+
+    <div><b>「電気として安全か？」</b><br><small>感電・火災・雷から人と設備を守る“最低ライン”</small></div>
+    <div><span class="m-chip m-meti">経済産業省</span><br><small>電気事業法・電技</small></div>
+    <div>接地・絶縁・避雷の最低保安基準。<strong>法律で全国一律・強制</strong>。どの施設でも必ず適用。</div>
+
+    <div><b>「この施設をどう作るか？」</b><br><small>機器構成・標準図・性能などの“作り方”</small></div>
+    <div><span class="m-chip m-mlit">国土交通省</span> <span class="m-chip m-maff">農林水産省</span> 等<br><small>施設の所管省庁</small></div>
+    <div>施設固有の設計仕様。<strong>発注者基準＝契約（特記仕様書）で適用</strong>。施設の所管で参照先が変わる。</div>
+  </div>
+  <div class="note"><b>これが「指針が省庁ごとに違う」ことの正体</b>「電気の<strong>安全</strong>をどう守るか」は経産省が<strong>全分野まとめて1本</strong>で決め、「その<strong>施設</strong>をどう作るか」は施設を持つ省庁が<strong>分野ごと</strong>に決める。だから図面1枚の中でも、<strong>接地計算は経産省（電技）／機器の標準図は所管省庁基準</strong>、と参照先を切り替えます。バラバラに見えて、実は役割分担です。 <span class="badge b-quasi">準事実</span></div>
+  </div>
+</section>
+
+<!-- 1. なぜ分かれているか -->
+<section id="s1">
+  <h2>1. なぜ分かれているのか（所管の根っこ） <a class="backtop" href="#top">▲先頭へ</a></h2>
+
+  <div class="card" id="s1a">
+    <h3 style="margin-top:0"><span class="m-chip m-meti">経済産業省</span> ＝ 電気保安の「土台」を全分野横断で定める</h3>
+    <p><b>位置づけ：</b>すべての電気設備が満たすべき<strong>最低保安基準</strong>を、業種・施設を問わず<strong>1本に統一</strong>して定める役所。水管理施設だろうがビルだろうが、電気の安全はここが土台。</p>
+    <h4>根拠法と条文 <span class="badge b-fact">事実（e-Gov本文確認）</span></h4>
+    <ul class="tight">
+      <li><strong>電気事業法（昭和39年法律第170号）</strong>
+        <ul class="tight">
+          <li><strong>第39条</strong>：事業用電気工作物は<strong>「主務省令で定める技術基準に適合するように維持」</strong>しなければならない。＝電気設備が技術基準（電技）に従う法的根拠。</li>
+          <li><strong>第40条</strong>：技術基準に適合しないとき、主務大臣が修理・改造・使用制限等を命じうる。＝技術基準は<strong>強制力</strong>を持つ。</li>
+          <li><strong>第42条</strong>：<strong>保安規程</strong>を定め使用開始前に届け出る義務。</li>
+          <li><strong>第43条</strong>：<strong>電気主任技術者</strong>を選任し保安の監督をさせる義務。</li>
+        </ul>
+      </li>
+      <li><strong>電気設備に関する技術基準を定める省令（電技省令／平成9年通産省令52号）</strong>
+        <ul class="tight">
+          <li><strong>第10条・第11条（接地）</strong>：「感電・火災等のおそれがないよう<strong>接地その他適切な措置</strong>を講じる」「電流が安全かつ確実に大地に通ずるように」とだけ書く。</li>
+        </ul>
+      </li>
+    </ul>
+    <div class="why"><b>初心者がいちばん誤解する点：「10Ω」「D種」は“法律”ではない</b>電技<strong>省令</strong>の本文は、接地を<strong>「性能規定（〜のおそれがないよう適切に）」でしか書いておらず、A/B/C/D種や10Ω/100Ωといった具体数値はそもそも省令に載っていません</strong> <span class="badge b-fact">事実</span>。<br>具体数値は <strong>「電技解釈」</strong> という別文書で<strong>“こうすれば省令を満たすと認められる一例”として例示</strong>されています。つまり：<br>　・<strong>強制力があるのは省令</strong>（抽象的な安全要求）<br>　・<strong>解釈は「正解の見本」</strong>＝同等の安全を別の方法で示せれば、解釈どおりでなくてもよい（非拘束）<br>前編で扱った「D種100Ω」等の数値は、この<strong>“解釈”の例示</strong>だと理解すると、なぜ条文を探しても省令に数値が無いのかが腑に落ちます。</div>
+    <div class="warn"><b>版に注意</b>電技解釈の最新は<strong>令和7年（2025）11月20日改正</strong> <span class="badge b-quasi">準事実</span>。前編で参照した「令和5年3月」版は旧版です。数値を使うときは必ず<strong>「○年○月時点の版」を確認</strong>。 <span class="badge b-check">要確認</span></div>
+    <h4>水管理施設での意味</h4>
+    <p>ポンプ場・樋門・監視局で高圧受電する設備の多くは<strong><span class="term" title="電気事業者以外が自分で使うために設置する一定規模以上の電気工作物">自家用電気工作物</span></strong >に該当し、①電技への適合、②保安規程の届出、③電気主任技術者の選任、がセットで義務になります <span class="badge b-quasi">準事実</span>（該当範囲は受電方式・規模で個別判定 <span class="badge b-check">要確認</span>）。<strong>施設が国交省所管でも農水省所管でも、電気の保安は経産省の電技で一律に縛られる</strong>。これが「土台＝全分野横断」の理由です。</p>
+    <p class="src">出典：電気事業法 <code>laws.e-gov.go.jp/law/339AC0000000170</code>／電技省令 <code>laws.e-gov.go.jp/law/409M50000400052</code>／電技解釈 最新改正告知 <code>meti.go.jp/policy/safety_security/industrial_safety/oshirase/2025/11/20251120-2.html</code></p>
+  </div>
+
+  <div class="card" id="s1b">
+    <h3 style="margin-top:0"><span class="m-chip m-mlit">国土交通省</span> ＝ 公共土木施設＋電気通信施設の「設計基準・標準仕様書」</h3>
+    <p><b>位置づけ：</b>河川・道路・ダム・下水道などの<strong>公共土木施設</strong>と、それらを監視・制御する<strong>電気通信施設（テレメータ・遠隔監視）</strong>の“作り方”を定める。</p>
+    <h4>根拠 <span class="badge b-fact">事実（e-Gov本文確認）</span></h4>
+    <ul class="tight">
+      <li><strong>国土交通省設置法（平成11年法律第100号）</strong> 第3条（任務）・第4条（所掌事務）に<strong>河川・道路・下水道</strong>等が含まれる。＝これら公共土木施設を所掌するからこそ、その設計基準を国交省が持つ。</li>
+    </ul>
+    <h4>主な基準体系 <span class="badge b-quasi">準事実</span>（テレメータ標準仕様書は <span class="badge b-fact">事実</span>）</h4>
+    <ul class="tight">
+      <li><strong>電気通信施設系</strong>（水管理監視の中核）：「電気通信関係技術基準」「電気通信関係機器仕様書」。<strong>テレメータ装置（自律型）標準仕様書 国電通仕第54号</strong>（前編8章で一次確認）。</li>
+      <li><strong>河川系</strong>：「河川砂防技術基準 調査編（H26.4／水管理・国土保全局）」の水文・水理観測。</li>
+      <li><strong>下水道系／上水道系</strong>：別系統の施設基準で扱う（→4章の所管分岐）。</li>
+    </ul>
+    <div class="note"><b>国交省の中でも基準は分かれる</b>「河川管理（水管理・国土保全局）」「下水道」「電気通信施設」で基準書が別々です。<strong>1つの水管理施設でも、通信・装置仕様は電気通信施設系、水位観測の考え方は河川砂防技術基準</strong>、と複数にまたがります。</div>
+    <p class="src">出典：国交省設置法 <code>laws.e-gov.go.jp/law/411AC0000000100</code>／電気通信関係技術基準 <code>mlit.go.jp/tec/it/denki/gijyutukijyun.html</code>／機器仕様書 <code>mlit.go.jp/tec/it/denki/kikisiyou.html</code></p>
+  </div>
+
+  <div class="card" id="s1c">
+    <h3 style="margin-top:0"><span class="m-chip m-maff">農林水産省</span> ＝ 農業水利施設の設計基準（土地改良法）</h3>
+    <p><b>位置づけ：</b><strong>土地改良法</strong>に基づき、農業用の用排水・ポンプ場・水門など<strong>農業水利施設</strong>の事業計画・設計の技術基準を定める。所管は<strong>農村振興局</strong>。</p>
+    <h4>根拠・代表的な基準 <span class="badge b-fact">事実（MAFF公式で名称・改定年月・発行主体確認）</span></h4>
+    <ul class="tight">
+      <li><strong>土地改良事業計画設計基準 設計「ポンプ場」</strong>：最新 <strong>令和5年（2023）10月</strong> 改定（初版 平成30年5月）。発行：<strong>農村振興局整備部設計課施工企画調整室</strong>。</li>
+      <li>同体系：設計「パイプライン」、計画「排水」（令和7年4月制定）、計画「農業用水（畑）」、設計指針「耐震設計」など。</li>
+    </ul>
+    <div class="warn"><b>要確認</b>設計「ポンプ場」等の<strong>電気章の中身</strong>（接地種別・受変電仕様をどこまで規定し、どこで「電技に従う」と委ねているか）はPDF本文未精読。また<strong>「土地改良事業 電気通信施設標準設計」という単独名称</strong>の標準があるかは未特定（設計「ポンプ場」に内包の可能性）。一般には<strong>施設仕様を定め、電気保安そのものは電技に委ねる</strong>構図と推測 <span class="badge b-guess">推測</span>。 <span class="badge b-check">要確認</span></div>
+    <p class="src">出典：農水省 設計「ポンプ場」 <code>maff.go.jp/j/nousin/pompjyo/ponnpu.html</code>／設計基準一覧 <code>maff.go.jp/j/nousin/noukan/tyotei/kizyun/kizyun.html</code></p>
+  </div>
+</section>
+
+<!-- 2. 関係性 図解 -->
+<section id="s2" class="pagebreak">
+  <h2>2. 三者の関係性 ― 「土台」と「その上の仕様」 <a class="backtop" href="#top">▲先頭へ</a></h2>
+  <div class="card">
+  <p>上下関係というより、<strong>「下に共通の土台、上に分野ごとの仕様を重ねる」</strong>構造です。図にするとこうなります。</p>
+
+  <div class="stack">
+    <div class="foundation-label">▼ 土台：全分野横断・法令で強制（どの施設にも必ず効く）</div>
+    <div class="layer base1"><span class="ltag">① 法律 ｜ 経済産業省 ｜ 強制</span><strong>電気事業法</strong>（39/40/42/43条）― 技術基準適合義務・保安規程・主任技術者の枠組み</div>
+    <div class="layer base2"><span class="ltag">② 省令 ｜ 経済産業省 ｜ 強制</span><strong>電技省令</strong> ― 接地・絶縁・避雷の<strong>性能規定（最低保安基準）</strong>。具体数値は持たない</div>
+    <div class="layer base3"><span class="ltag">③ 解釈 ｜ 経済産業省 ｜ 非拘束（適合の一例示）</span><strong>電技解釈</strong> ― A/B/C/D種・10Ω等の<strong>具体数値・仕様を例示</strong></div>
+    <div class="layer base4"><span class="ltag">④ 民間規程 ｜ 日本電気協会 ｜ 任意（広く準用）</span><strong>内線規程 JEAC 8001</strong> ― 許容電流・電圧降下・接地・等電位ボンディング等の<strong>実務細則</strong></div>
+    <div class="arrow">▲ この土台の上に、各分野の“作り方”を重ねる ▲</div>
+    <div class="top-label">▼ 分野固有：発注者基準・契約／特記仕様で適用</div>
+    <div class="layer top"><span class="ltag">⑤ 発注者基準 ｜ 国交省・農水省 等 ｜ 契約適用</span><strong>各施設の設計基準・標準仕様書</strong> ― 機器構成・標準図・性能要求（“何をどう作るか”）。電気部分は必ず②電技に適合させる</div>
+  </div>
+
+  <table>
+    <caption>表2-1. 5つの層の性格</caption>
+    <thead><tr><th>層</th><th>主体</th><th>文書</th><th>法的拘束</th><th>何を決めるか</th></tr></thead>
+    <tbody>
+      <tr><td class="num">①</td><td><span class="m-chip m-meti">経産省</span></td><td>電気事業法</td><td><strong>強制</strong></td><td>保安の枠組み（適合義務・保安規程・主任技術者）</td></tr>
+      <tr><td class="num">②</td><td><span class="m-chip m-meti">経産省</span></td><td>電技省令</td><td><strong>強制</strong></td><td>接地・絶縁・避雷の<strong>性能規定（最低基準）</strong></td></tr>
+      <tr><td class="num">③</td><td><span class="m-chip m-meti">経産省</span></td><td>電技解釈</td><td>非拘束（例示）</td><td>具体数値（A/B/C/D種・10Ω等）の例示</td></tr>
+      <tr><td class="num">④</td><td>日本電気協会</td><td>内線規程 JEAC 8001</td><td>任意（準用）</td><td>許容電流・電圧降下・接地等の実務細則</td></tr>
+      <tr><td class="num">⑤</td><td><span class="m-chip m-mlit">国交省</span><span class="m-chip m-maff">農水省</span></td><td>設計基準・標準仕様書</td><td>契約・特記仕様で適用</td><td>施設の機器構成・標準図・性能要求</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2-1. 「法令（強制）」と「発注者基準（契約適用）」の決定的な違い</h3>
+  <table>
+    <thead><tr><th>種類</th><th>誰に効くか</th><th>守らないと</th></tr></thead>
+    <tbody>
+      <tr><td>電技（①②）＝<strong>法令</strong></td><td>事業者を問わず<strong>全国一律で強制</strong></td><td>第40条の命令・罰則の対象</td></tr>
+      <tr><td>電技解釈（③）＝<strong>解釈</strong></td><td>守れば確実に適合。<strong>同等の安全を別法で示せば代替可</strong></td><td>（解釈は法律ではない＝それ自体に罰則なし。ただし安全の立証責任は自分側）</td></tr>
+      <tr><td>省庁の設計基準（⑤）＝<strong>発注者基準</strong></td><td><strong>その公共事業の発注図書（特記仕様書）に引用されて初めて拘束力</strong>。民間の同種施設には自動適用されない</td><td>契約違反（その事業内で実質強制）</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>つまずきポイント</b>「省庁の設計基準＝法律」と思い込みがち。実際は<strong>“契約で適用される発注者の基準”</strong>です。だから同じポンプでも、農業用水の公共事業なら農水省基準が特記仕様で効き、民間工場の同型ポンプには効かない（電技だけは両方に効く）。</div>
+
+  <h3>2-2. 電技解釈と内線規程の関係（補完）</h3>
+  <p>経産省の電技解釈（③）を、日本電気協会の<strong>内線規程 JEAC 8001</strong>（④）が許容電流・電圧降下・接地などで実務的に細則化します。<strong>等電位ボンディングのように電技解釈が体系的に持たない事項は、IEC整合のJIS（C 60364系・A 4201）＋内線規程側が担う</strong>（前編3章・9章で確認）。＝足りないところを民間規程・JISが補完する関係です。 <span class="badge b-quasi">準事実</span></p>
+  </div>
+</section>
+
+<!-- 3. 使い分け早見表 -->
+<section id="s3">
+  <h2>3. 使い分け早見表（場面 → 参照先） <a class="backtop" href="#top">▲先頭へ</a></h2>
+  <div class="card">
+  <p>「この項目を決めたいときは、まずどこを見るか」の対応表です。 <span class="badge b-quasi">準事実</span></p>
+  <table>
+    <thead><tr><th>設計で決めたいこと</th><th>第一に見る</th><th>補完</th></tr></thead>
+    <tbody>
+      <tr><td>接地（A/B/C/D種・抵抗値・接地線サイズ）</td><td><span class="m-chip m-meti">経産</span> 電技省令10/11条＋<strong>電技解釈17条</strong></td><td>内線規程（接地章）／JIS</td></tr>
+      <tr><td>絶縁・離隔・電路の安全</td><td><span class="m-chip m-meti">経産</span> 電技省令・電技解釈</td><td>内線規程</td></tr>
+      <tr><td>避雷器・SPD（最低設置義務）</td><td><span class="m-chip m-meti">経産</span> <strong>電技解釈37条</strong>／JIS C 5381</td><td>JIS A 4201・Z 9290（雷保護）</td></tr>
+      <tr><td>等電位ボンディング</td><td><strong>JIS C 60364-4-41 等＋内線規程</strong></td><td>（電技解釈は体系規定なし）</td></tr>
+      <tr><td>許容電流・電圧降下</td><td><strong>内線規程</strong>（電技解釈146条系を細則化）</td><td>—</td></tr>
+      <tr><td>主任技術者・保安規程の要否</td><td><span class="m-chip m-meti">経産</span> <strong>電気事業法42/43条</strong></td><td>自家用該当の個別判定</td></tr>
+      <tr><td>施設の機器構成・標準図・性能<br>（テレメータ子局・受変電・盤・配線仕様）</td><td><span class="m-chip m-mlit">国交</span><span class="m-chip m-maff">農水</span> <strong>所管省庁の設計基準・標準仕様書</strong></td><td>事業者の特記仕様書</td></tr>
+      <tr><td>テレメータ／遠隔監視の通信・装置仕様</td><td><span class="m-chip m-mlit">国交</span> 電気通信関係技術基準・機器仕様書</td><td>国電通仕第54号 等</td></tr>
+      <tr><td>農業ポンプ場の施設設計</td><td><span class="m-chip m-maff">農水</span> 土地改良 設計「ポンプ場」</td><td>電気部分は電技</td></tr>
+    </tbody>
+  </table>
+  <div class="why"><b>覚え方</b><strong>「安全・接地・絶縁・避雷の“最低ライン”＝電技／内線規程（経産）」</strong>、<strong>「施設固有の“作り方”＝所管省庁基準（国交・農水）」</strong>。同じ図面の中で参照先を切り替えるのが実務です。</div>
+  </div>
+</section>
+
+<!-- 4. 水管理での当てはめ -->
+<section id="s4" class="pagebreak">
+  <h2>4.【最重要】水管理実施設計での当てはめ <a class="backtop" href="#top">▲先頭へ</a></h2>
+  <div class="card" id="s4a">
+  <h3 style="margin-top:0">4-1. 前編の業務内容に「この作業はこの基準」を対応づける</h3>
+  <p>前編<a href="水管理_電気接地_根拠ガイド.html">「電気・接地分野 根拠ガイド」</a>で扱った各作業が、実際にはどの省庁・どの文書に拠るのかを対応させます。<strong>多くの作業で「電気の中身は経産省、機器の仕様は所管省庁」の二刀流</strong>になります。</p>
+  <table>
+    <caption>表4-1. 水管理の電気設計作業 × 参照すべき指針</caption>
+    <thead><tr><th>作業（前編の項目）</th><th>電気の“安全・数値”は</th><th>施設の“仕様・標準図”は</th></tr></thead>
+    <tbody>
+      <tr><td>接地（D種100Ω等）の設計</td><td><span class="m-chip m-meti">経産</span> 電技省令＋解釈17条／内線規程</td><td>所管省庁の標準図（接地端子・極の納まり）</td></tr>
+      <tr><td>受変電・キュービクル</td><td><span class="m-chip m-meti">経産</span> 電技（保安）／JIS C 4620／消防法（保安距離）</td><td><span class="m-chip m-mlit">国交</span><span class="m-chip m-maff">農水</span> 受変電の機器構成・容量の施設基準</td></tr>
+      <tr><td>避雷器・SPD</td><td><span class="m-chip m-meti">経産</span> 電技解釈37条／JIS C 5381・A 4201</td><td>所管省庁の雷害対策・特記（テレメータは特記指定）</td></tr>
+      <tr><td>テレメータ子局・水位計</td><td><span class="m-chip m-meti">経産</span> 電技（筐体接地・電源の保安）</td><td><span class="m-chip m-mlit">国交</span> 国電通仕第54号 等（電源電圧・環境・通信）／<span class="m-chip m-maff">農水</span> 農業向けは土地改良系</td></tr>
+      <tr><td>分電盤・動力盤・配線（CV/CVV/FEP）</td><td><span class="m-chip m-meti">経産</span> 電技解釈（許容電流146条系）＋内線規程（電圧降下）</td><td>所管省庁の盤・配線の標準仕様・標準図</td></tr>
+      <tr><td>等電位ボンディング</td><td>JIS C 60364-4-41／A 4201＋内線規程</td><td>所管省庁の接地網・EBBの施設標準（あれば）</td></tr>
+      <tr><td>UPS・非常用電源</td><td><span class="m-chip m-meti">経産</span> 電技／消防法（非常電源）</td><td>所管省庁・事業者の停電補償時間の特記</td></tr>
+      <tr><td>主任技術者・保安規程</td><td><span class="m-chip m-meti">経産</span> 電気事業法42/43条</td><td>（施設仕様側の規定ではない）</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>実務のコツ</b>迷ったら<strong>「これは“安全のため”か、“この施設をどう作るか”か」</strong>を自問する。前者なら経産（電技/内線規程/JIS）、後者なら所管省庁の設計基準・標準仕様書。接地の<strong>数値</strong>は経産、接地端子の<strong>納まり図</strong>は省庁標準、というように1項目でも分かれます。</div>
+  </div>
+
+  <div class="card" id="s4b">
+  <h3 style="margin-top:0">4-2. 所管の分岐 ― 同じ「水管理」でも見る基準が変わる</h3>
+  <p>ここが初心者の二番目の関門。<strong>「水管理」とひとくくりにしても、施設の用途で所管省庁が変わり、見る“施設仕様”の基準が変わります</strong>（電気保安の経産省はどれでも共通）。</p>
+  <table>
+    <thead><tr><th>用途・施設</th><th>所管（施設仕様の縦軸）</th><th>主に見る設計基準・仕様</th><th>確度</th></tr></thead>
+    <tbody>
+      <tr><td>河川管理：水位・雨量テレメータ／樋門・水門・排水機場の監視</td><td><span class="m-chip m-mlit">国交省 水管理・国土保全局</span></td><td>電気通信関係技術基準・機器仕様書、国電通仕第54号、河川砂防技術基準</td><td><span class="badge b-quasi">準事実</span></td></tr>
+      <tr><td>農業用水・農業排水：ポンプ場・用排水管理</td><td><span class="m-chip m-maff">農水省 農村振興局</span></td><td>土地改良 設計「ポンプ場」（R5.10）・計画「排水」（R7.4）等</td><td><span class="badge b-fact">事実</span>（基準名・所管）</td></tr>
+      <tr><td>上水道：浄水・送配水の整備・管理</td><td><span class="m-chip m-mlit">国交省</span>（施設）＋<span class="m-chip" style="color:#1a7f43;background:#e7f5ec;border:1px solid #bfe3cc;">環境省</span>（水質衛生）</td><td>水道施設の技術基準（移管に伴い運用が国交省/環境省へ）</td><td><span class="badge b-fact">事実</span>（移管）</td></tr>
+      <tr><td>下水道</td><td><span class="m-chip m-mlit">国交省 水管理・国土保全局</span>（上下水道企画課系）</td><td>下水道施設の設計指針・標準仕様</td><td><span class="badge b-quasi">準事実</span></td></tr>
+      <tr><td><strong>共通：電気保安（接地・絶縁・避雷・主任技術者・保安規程）</strong></td><td><span class="m-chip m-meti">経産省（横軸・全施設共通）</span></td><td>電気事業法・電技（省令＋解釈）</td><td><span class="badge b-quasi">準事実</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="warn"><b>時点注意：上水道の所管が2024年に移った</b><strong>令和6年（2024）4月1日</strong>、上水道（水道整備・管理行政）が<strong>厚生労働省 → 国土交通省（施設整備・管理）＋環境省（水質基準・衛生）</strong>へ移管されました <span class="badge b-fact">事実</span>。<strong>「上水道＝厚労省」は2024年3月までの旧情報</strong>です。古い文献・標準仕様書には「厚生労働省」表記が残るので、<strong>発行年に注意</strong>してください。 <span class="badge b-check">要確認（最新の運用体制）</span></div>
+
+  <div class="note"><b>結論：水管理電気設計は「縦×横」の二軸で基準を引く</b>
+    <ul class="tight" style="margin-top:6px">
+      <li><strong>縦軸（施設の所管）</strong>＝河川なら国交省、農業用水なら農水省、上下水道なら国交省＋環境省 → <strong>施設の作り方</strong>の基準。</li>
+      <li><strong>横軸（電気の保安）</strong>＝どの施設でも経産省の電技 → <strong>接地・避雷・主任技術者</strong>の最低ライン。</li>
+    </ul>
+    同じテレメータ子局でも、河川向けは国交省 国電通仕第54号系、農業向けは土地改良の設計基準系を“施設仕様”の根拠にし、<strong>接地・避雷・主任技術者はどちらでも経産省の電技</strong>。これが水管理電気設計の勘所です。 <span class="badge b-quasi">準事実</span>
+  </div>
+  <p class="src">出典：水道行政移管 <code>mlit.go.jp/page/kanbo05_hy_003184.html</code>／<code>mlit.go.jp/statistics/file000004/html/n2745c01.html</code>／<code>mlit.go.jp/report/press/kanbo04_hh_000134.html</code></p>
+  </div>
+</section>
+
+<!-- 付録A 用語集 -->
+<section id="glossary" class="pagebreak">
+  <h2>付録A. 用語集 <a class="backtop" href="#top">▲先頭へ</a></h2>
+  <div class="card">
+  <table>
+    <thead><tr><th>用語</th><th>意味</th></tr></thead>
+    <tbody>
+      <tr><td>電気事業法</td><td>電気の安全（保安）と事業を定める法律。技術基準適合義務・保安規程・主任技術者の根拠。</td></tr>
+      <tr><td>電技（省令）</td><td>「電気設備に関する技術基準を定める省令」。法令＝強制。接地・絶縁・避雷を<strong>性能規定</strong>で定め、具体数値は持たない。</td></tr>
+      <tr><td>電技解釈</td><td>省令を満たす技術的内容を<strong>具体的に例示</strong>した行政手引き。A/B/C/D種・10Ω等はここ。<strong>それ自体は非拘束</strong>（同等の安全を別法で示せば代替可）。</td></tr>
+      <tr><td>性能規定／仕様規定</td><td>性能規定＝「〜のおそれがないように」と結果だけ求める書き方。仕様規定＝具体的な数値・方法を示す書き方。省令は前者中心、解釈は両者併記。</td></tr>
+      <tr><td>内線規程（JEAC 8001）</td><td>日本電気協会の民間規程。電技解釈を実務的に細則化（許容電流・電圧降下・接地・等電位ボンディング等）。法令ではないが広く準用。</td></tr>
+      <tr><td>発注者基準／標準仕様書</td><td>国・自治体などの発注者が定める設計・施工の基準。<strong>その事業の発注図書（特記仕様書）に引用されて拘束力</strong>を持つ。</td></tr>
+      <tr><td>特記仕様書</td><td>個別工事に固有の要求を定める図書。標準仕様書＋特記で適用基準が確定する。</td></tr>
+      <tr><td>自家用電気工作物</td><td>電気事業者以外が自分で使うために設置する一定規模以上の電気設備。保安規程・主任技術者が必要。</td></tr>
+      <tr><td>電気主任技術者</td><td>自家用電気工作物の保安を監督する有資格者（電気事業法43条）。一定規模以下は外部委託可。</td></tr>
+      <tr><td>保安規程</td><td>電気工作物の保安に関する自主ルール。使用開始前に届け出る（42条）。</td></tr>
+      <tr><td>土地改良法</td><td>農業用の用排水・農地整備等の事業の根拠法。農水省の設計基準群の土台。</td></tr>
+      <tr><td>国電通仕第54号</td><td>国交省「テレメータ装置（自律型）標準仕様書」。河川等の遠隔監視装置の標準仕様（前編8章で一次確認）。</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- 付録B 出典 -->
+<section id="sources">
+  <h2>付録B. 出典一覧 <a class="backtop" href="#top">▲先頭へ</a></h2>
+  <div class="card">
+  <h3>法令本文（e-Gov ＝ 一次・事実）</h3>
+  <ul class="tight">
+    <li>電気事業法（昭和39年法律第170号）― <code>laws.e-gov.go.jp/law/339AC0000000170</code></li>
+    <li>電気設備に関する技術基準を定める省令（平成9年通産省令52号）― <code>laws.e-gov.go.jp/law/409M50000400052</code></li>
+    <li>国土交通省設置法（平成11年法律第100号）― <code>laws.e-gov.go.jp/law/411AC0000000100</code></li>
+  </ul>
+  <h3>官公庁公式（go.jp ＝ 一次・事実／位置づけは準事実）</h3>
+  <ul class="tight">
+    <li>電技解釈 最新改正告知（令和7年11月20日）― <code>meti.go.jp/policy/safety_security/industrial_safety/oshirase/2025/11/20251120-2.html</code></li>
+    <li>電技解釈 本文PDF ― <code>meti.go.jp/policy/safety_security/industrial_safety/law/files/dengikaishaku.pdf</code></li>
+    <li>電技省令の解説（令和4年6月）― <code>meti.go.jp/policy/safety_security/industrial_safety/sangyo/electric/files/dengikaisetsu.pdf</code></li>
+    <li>国交省 電気通信関係技術基準等 ― <code>mlit.go.jp/tec/it/denki/gijyutukijyun.html</code></li>
+    <li>国交省 電気通信関係機器仕様書 ― <code>mlit.go.jp/tec/it/denki/kikisiyou.html</code></li>
+    <li>農水省 設計「ポンプ場」 ― <code>maff.go.jp/j/nousin/pompjyo/ponnpu.html</code></li>
+    <li>農水省 土地改良事業計画設計基準一覧 ― <code>maff.go.jp/j/nousin/noukan/tyotei/kizyun/kizyun.html</code></li>
+    <li>水道行政移管（厚労省→国交省/環境省, 2024.4.1）― <code>mlit.go.jp/page/kanbo05_hy_003184.html</code> ／ <code>mlit.go.jp/statistics/file000004/html/n2745c01.html</code> ／ <code>mlit.go.jp/report/press/kanbo04_hh_000134.html</code></li>
+  </ul>
+  <p><small>※ 技術数値・条文（接地A/B/C/D種、避雷器、SPD、等電位ボンディング等）の根拠は、姉妹編「電気・接地分野 根拠ガイド」および <code>調査メモ_電気接地根拠.md</code> を参照。</small></p>
+  </div>
+</section>
+
+<!-- 付録C 要確認 -->
+<section id="todo">
+  <h2>付録C. 要確認・未確定リスト <a class="backtop" href="#top">▲先頭へ</a></h2>
+  <div class="card">
+  <table>
+    <thead><tr><th>#</th><th>項目</th><th>確認先（推奨）</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>各省庁の施設設計基準の<strong>電気章の中身</strong>（設計「ポンプ場」等が接地種別・受変電仕様をどこまで規定し、どこで「電技に従う」と委ねるか）</td><td>各設計基準PDF本文の精読</td></tr>
+      <tr><td>2</td><td>農水省<strong>「土地改良事業 電気通信施設標準設計」という単独名称</strong>の標準の有無</td><td>農水省／農業農村工学会</td></tr>
+      <tr><td>3</td><td><strong>自家用電気工作物の該当範囲</strong>（個別施設の受電方式・規模で判定）</td><td>受電方式・容量で個別判定／主任技術者</td></tr>
+      <tr><td>4</td><td>電技解釈の<strong>最新版（令和7年11月20日改正）の適用時期と内容</strong></td><td>METI 公式（改正告知・本文PDF）</td></tr>
+      <tr><td>5</td><td>上水道移管後の<strong>最新の運用体制・基準の所在</strong>（国交省 水道事業課／環境省）</td><td>国交省・環境省の最新ページ</td></tr>
+      <tr><td>6</td><td>個別事業で実際に適用される<strong>発注者基準・特記仕様書</strong></td><td>発注図書（事業ごと）</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<hr class="soft">
+<p style="text-align:center; color:var(--sub); font-size:13px;">
+  ETERNAL ｜ 水管理 電気設計 省庁別指針の使い分けガイド ｜ 版 2026-06-15<br>
+  <small>シリーズ姉妹編：個別仕様の根拠は「電気・接地分野 根拠ガイド」へ。基準は版・改訂で変わるため原典（最新）と所轄で確認のこと。</small>
+</p>
+
+</div>
+</body>
+</html>
